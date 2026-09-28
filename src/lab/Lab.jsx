@@ -244,7 +244,7 @@ const LabSkills = () => (
 const LabTravel = () => {
   const [region, setRegion] = useState('Asia');
   const [selectedLocationId, setSelectedLocationId] = useState('tohoku');
-  const [selectedVideoId, setSelectedVideoId] = useState('gao-life-1');
+  const [selectedVideoId, setSelectedVideoId] = useState(null);
   const filteredLocations = travelLocations.filter((location) => (
     region === 'Asia' ? ['Japan', 'China'].includes(location.country) : location.country === 'USA'
   ));
@@ -357,10 +357,7 @@ export default function Lab() {
   const rootRef = useRef(null);
   useLabAccent();
   useWobbleLoop(rootRef);
-  usePageTitle('Ethan Gao', {
-    description: 'Portfolio of Ethan Gao, a Deloitte Digital analyst and software builder working across iOS, data pipelines, web tools, and automation.',
-    path: '/',
-  });
+  usePageTitle('Ethan Gao', { path: '/' });
 
   return (
     <div ref={rootRef} className="lab-page">
@@ -377,7 +374,7 @@ export default function Lab() {
                 <RoleCycle />
               </div>
               <div className="lab-hero-details">
-                <p>I'm an Analyst at <strong>Deloitte Digital</strong> in Costa Mesa, with degrees in Computer Science and Business Administration from <strong>UC Irvine</strong>. I like turning messy data and workflows into software people can use.</p>
+                <p>I'm an Analyst at <strong>Deloitte Digital</strong> in Costa Mesa, with degrees in Computer Science and Business Administration from <strong>UC Irvine</strong>.</p>
                 <div>
                   <p>I also make travel videos and keep building side projects.</p>
                   <SocialLinks label="Profile links" />

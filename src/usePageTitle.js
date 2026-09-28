@@ -12,8 +12,12 @@ const setMeta = (attribute, key, content) => {
   element.setAttribute('content', content);
 };
 
+const removeMeta = (attribute, key) => {
+  document.head.querySelector(`meta[${attribute}="${key}"]`)?.remove();
+};
+
 export default function usePageTitle(title, {
-  description = 'Portfolio of Ethan Gao, a Deloitte Digital analyst and software builder.',
+  description,
   path = '/',
   robots = 'index, follow',
   type = 'website',
@@ -30,14 +34,15 @@ export default function usePageTitle(title, {
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    setMeta('name', 'description', description);
+    const descriptionTags = [['name', 'description'], ['property', 'og:description'], ['name', 'twitter:description']];
+    descriptionTags.forEach(([attribute, key]) => (
+      description ? setMeta(attribute, key, description) : removeMeta(attribute, key)
+    ));
     setMeta('name', 'robots', robots);
     setMeta('property', 'og:title', title);
-    setMeta('property', 'og:description', description);
     setMeta('property', 'og:type', type);
     setMeta('property', 'og:url', canonicalUrl);
     setMeta('name', 'twitter:card', 'summary');
     setMeta('name', 'twitter:title', title);
-    setMeta('name', 'twitter:description', description);
   }, [description, path, robots, title, type]);
 }

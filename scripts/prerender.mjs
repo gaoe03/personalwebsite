@@ -16,19 +16,21 @@ const escapeHtml = (value) => String(value)
 
 const withHead = (html, head) => {
   const title = escapeHtml(head.title)
-  const description = escapeHtml(head.description)
   const robots = escapeHtml(head.robots || 'index, follow')
   const canonical = escapeHtml(new URL(head.path, siteUrl).href)
+  // The template has no description tags, so add them only for routes that set one.
+  const descriptionTags = head.description
+    ? ['name="description"', 'property="og:description"', 'name="twitter:description"']
+      .map((key) => `\n  <meta ${key} content="${escapeHtml(head.description)}" />`)
+      .join('')
+    : ''
   return html
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*(" \/>)/, `$1${description}$2`)
-    .replace(/(<meta name="robots" content=")[^"]*(" \/>)/, `$1${robots}$2`)
+    .replace(/(<meta name="robots" content=")[^"]*(" \/>)/, `$1${robots}$2${descriptionTags}`)
     .replace(/(<meta property="og:title" content=")[^"]*(" \/>)/, `$1${title}$2`)
-    .replace(/(<meta property="og:description" content=")[^"]*(" \/>)/, `$1${description}$2`)
     .replace(/(<meta property="og:type" content=")[^"]*(" \/>)/, `$1${escapeHtml(head.type || 'website')}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(" \/>)/, `$1${canonical}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, `$1${title}$2`)
-    .replace(/(<meta name="twitter:description" content=")[^"]*(" \/>)/, `$1${description}$2`)
     .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />`)
 }
 

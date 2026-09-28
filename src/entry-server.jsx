@@ -19,7 +19,6 @@ export const prerenderHead = (route) => {
   if (route === '/') {
     return {
       title: 'Ethan Gao',
-      description: 'Portfolio of Ethan Gao, a Deloitte Digital analyst and software builder working across iOS, data pipelines, web tools, and automation.',
       path: '/',
       type: 'website',
     }

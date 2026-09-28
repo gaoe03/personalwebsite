@@ -10,7 +10,7 @@ export const projectDetails = {
     highlights: [
       { title: 'Why I built it', text: 'A friend was moving to New York and wanted to know the neighborhoods. The data existed but only in datasets and desktop tools, so I built the app version.' },
       { title: 'Finding a precinct', text: '54,718 precincts across six states and the DC area are stored on the device. An R-tree index narrows your location, then a point-in-polygon test finds your precinct with no network request.' },
-      { title: 'Learning iOS', text: 'This was my first iOS app, so almost everything was new: SwiftUI, SQLite, and how to make a lookup across 54,718 precinct shapes feel instant using a spatial index.' },
+      { title: 'Learning iOS', text: 'This was my first iOS app, so I learned SwiftUI and SQLite as I went. I also designed the interface and built the landing page myself.' },
     ],
     sections: [
       {
@@ -97,6 +97,11 @@ export const projectDetails = {
           'When friends visit LA for the first time, I take them to Erewhon. It feels like the LA tourist thing to do. At some point I tried to look up old smoothies I had ordered with them, and the pages were just gone. Erewhon rotates limited smoothies out of its menu, and the old pages usually disappear with them.',
           'The history was still scattered across press coverage, archived menus, partner recipes, and copycat posts. I set out to rebuild the full catalog from those public sources. The dated records reach back to 2021, and the older house staples are in there too, grouped as undated, since there is not enough surviving evidence to pin them to a launch month.',
         ],
+        image: {
+          src: '/projects/erewhon/archive-grid.png',
+          alt: 'The archive main page, a grid of smoothie cups with collaborator, date, and menu status under each one',
+          caption: 'The main archive page on the live site.',
+        },
       },
       {
         heading: 'Rebuilding it with research agents',
@@ -113,8 +118,8 @@ export const projectDetails = {
       {
         heading: 'The ingredients page',
         body: [
-          'The archive is a chronological catalog with filters for celebrity collabs, brand collabs, and house drinks, and each smoothie opens into its own sheet. Erewhon publishes full ingredient lists and markets these as health drinks, so I added an ingredients page that indexes every one and counts how often it appears. Banana leads at 67 smoothies.',
-          'The visual style took the most iteration. Every ingredient is a flat-color SVG icon with an ink outline. I generated the icons with Claude and reworked the ones that missed. On top of that, the whole page runs a constant wobble where the linework redraws a few times a second, inspired by skribbl.io, a game I grew up playing. The wobble is what makes everything look hand drawn. There are 133 icons covering 163 ingredients, since close variants of an ingredient share an icon.',
+          'The archive is a chronological catalog with filters for celebrity collabs, brand collabs, and house drinks, and each smoothie opens into its own sheet. Erewhon publishes full ingredient lists and markets these as health drinks, so I added an ingredients page that indexes every one and counts how often it appears. Banana leads at about 70 smoothies.',
+          'The visual style took the most iteration. Every ingredient is a flat-color SVG icon with an ink outline. I generated the icons with Claude and reworked the ones that missed. On top of that, the whole page runs a constant wobble where the linework redraws a few times a second, inspired by skribbl.io, a game I grew up playing. The wobble is what makes everything look hand drawn. There are over 170 icons covering more than 200 ingredients, since close variants of an ingredient share an icon.',
         ],
         image: {
           src: '/projects/erewhon/ingredient-cabinet.png',

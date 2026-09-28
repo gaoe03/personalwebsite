@@ -84,7 +84,7 @@ const projects = [
     id: 'precinct', title: 'Precinctly', desc: 'Reads the political lean and demographics of the precinct you\'re standing in', tech: ['SwiftUI', 'MapKit', 'SQLite', 'HTML', 'CSS', 'JavaScript'], link: 'https://precinct.ethangao.xyz/', appStoreUrl: 'https://apps.apple.com/us/app/precinctly/id6792189622', repo: 'https://github.com/gaoe03/precinctly', live: true, type: 'Jun 2026',
     category: 'iOS App' },
   {
-    id: 'erewhon', title: 'Erewhon Smoothie Archive', desc: 'An illustrated archive of Erewhon smoothies from 2022 onward', tech: ['JavaScript', 'Algolia', 'GitHub Actions'], link: 'https://erewhon.vercel.app/', repo: 'https://github.com/gaoe03/erewhon', live: true, type: 'Jun 2026',
+    id: 'erewhon', title: 'Erewhon Smoothie Archive', desc: 'An illustrated archive of Erewhon smoothies from 2021 onward', tech: ['JavaScript', 'Algolia', 'GitHub Actions'], link: 'https://erewhon.vercel.app/', repo: 'https://github.com/gaoe03/erewhon', live: true, type: 'Jul 2026',
     category: 'Web App' },
   {
     id: 'image-tagger', title: 'Image Tagger', desc: 'Searches a 10,000-image art reference archive I saved from Twitter', tech: ['Python', 'Gemini API', 'OpenAI API', 'Discord.py'], type: 'Nov 2025',
@@ -108,6 +108,7 @@ const travelLocations = [
   // Coordinates calculated from SVG path analysis
   { id: 'tohoku', title: 'Tohoku', gradient: 'linear-gradient(135deg, #3d5a4a 0%, #5a7c6a 100%)', mapX: 725, mapY: 405, country: 'Japan', videos: [
     { id: 'gao-life-1', num: '1', url: 'https://www.youtube.com/watch?v=cUowHezVU8c', thumbnail: '/thumbnails/gaolife-1.jpg' },
+    { id: 'gao-life-10', num: '10', url: 'https://www.youtube.com/watch?v=ukYOT5AMOp4', thumbnail: '/thumbnails/gaolife-10.jpg' },
   ] },
   { id: 'hokkaido', title: 'Hokkaido', gradient: 'linear-gradient(135deg, #2d4a5a 0%, #4a6a7c 100%)', mapX: 725, mapY: 388, country: 'Japan', videos: [
     { id: 'gao-life-2', num: '2', url: 'https://www.youtube.com/watch?v=xY8n0mokf9w', thumbnail: '/thumbnails/gaolife-1pt2.jpg' },
