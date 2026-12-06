@@ -98,14 +98,6 @@ input[type="number"] {
   overflow: hidden;
 }
 
-.resume-stop-card::before {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: var(--portfolio-accent, #4a7c59);
-  content: '';
-}
-
 .resume-stop-card:hover,
 .resume-stop-card:focus-visible,
 .resume-milestone-card:hover,

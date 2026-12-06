@@ -44,7 +44,6 @@ const RoleCycle = () => {
       type="button"
       className="lab-role-cycle"
       onClick={showNextRole}
-      aria-label="Cycle through Ethan's roles"
     >
       <span key={heroRoles[activeIndex]} className="lab-role-text">{heroRoles[activeIndex]}</span>
       <span className="lab-role-handle lab-role-handle-tl" aria-hidden="true" />
