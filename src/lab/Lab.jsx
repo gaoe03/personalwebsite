@@ -60,7 +60,7 @@ const SocialLinks = ({ label }) => (
     <a href="https://linkedin.com/in/gaoe" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="https://github.com/gaoe03" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="https://youtube.com/@gaofiles" target="_blank" rel="noopener noreferrer">YouTube</a>
-    <a href="mailto:one@ethangao.xyz">Email</a>
+    <a href="mailto:one@gaoethan.com">Email</a>
   </nav>
 );
 
@@ -394,7 +394,7 @@ export default function Lab() {
 
       <footer id="contact" className="lab-footer">
         <p>Ethan Gao</p>
-        <a href="mailto:one@ethangao.xyz">one@ethangao.xyz</a>
+        <a href="mailto:one@gaoethan.com">one@gaoethan.com</a>
         <SocialLinks label="Contact links" />
       </footer>
     </div>

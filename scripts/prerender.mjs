@@ -6,7 +6,7 @@ import { createServer } from 'vite'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
-const siteUrl = 'https://ethangao.xyz'
+const siteUrl = 'https://gaoethan.com'
 
 const escapeHtml = (value) => String(value)
   .replaceAll('&', '&amp;')

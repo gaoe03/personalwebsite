@@ -81,7 +81,7 @@ const IconBriefcase = (p) => <ProjIcon {...p} paths={`<rect x="12" y="23" width=
 
 const projects = [
   {
-    id: 'precinct', title: 'Precinctly', desc: 'Reads the political lean and demographics of the precinct you\'re standing in', tech: ['SwiftUI', 'MapKit', 'SQLite', 'HTML', 'CSS', 'JavaScript'], link: 'https://precinct.ethangao.xyz/', appStoreUrl: 'https://apps.apple.com/us/app/precinctly/id6792189622', repo: 'https://github.com/gaoe03/precinctly', live: true, type: 'Jun 2026',
+    id: 'precinct', title: 'Precinctly', desc: 'Reads the political lean and demographics of the precinct you\'re standing in', tech: ['SwiftUI', 'MapKit', 'SQLite', 'HTML', 'CSS', 'JavaScript'], link: 'https://precinct.gaoethan.com/', appStoreUrl: 'https://apps.apple.com/us/app/precinctly/id6792189622', repo: 'https://github.com/gaoe03/precinctly', live: true, type: 'Jun 2026',
     category: 'iOS App' },
   {
     id: 'erewhon', title: 'Erewhon Smoothie Archive', desc: 'An illustrated archive of Erewhon smoothies from 2021 onward', tech: ['JavaScript', 'Algolia', 'GitHub Actions'], link: 'https://erewhon.vercel.app/', repo: 'https://github.com/gaoe03/erewhon', live: true, type: 'Jul 2026',
