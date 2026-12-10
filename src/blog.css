@@ -48,12 +48,29 @@
   display: block;
 }
 
-.blog-post-link .soft-frame rect {
-  transition: stroke 160ms ease;
+.blog-cover {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eef1f3;
 }
 
-.blog-post-link:hover .soft-frame rect {
-  stroke: color-mix(in srgb, var(--lab-accent) 58%, transparent);
+.blog-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.blog-cover img.is-contain {
+  padding: 10px 0;
+  object-fit: contain;
+}
+
+.blog-post-link:hover .blog-cover img {
+  transform: scale(1.02);
 }
 
 .blog-post-title {

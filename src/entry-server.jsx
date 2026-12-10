@@ -3,6 +3,7 @@ import { App } from './main.jsx'
 import posts from './posts/index.js'
 import { projectDetails } from './lab/projectDetails.js'
 import { projects } from './portfolioVisuals.jsx'
+import { shareImage } from './blogArt.jsx'
 
 export const render = (url) => renderToString(<App location={url} />)
 
@@ -37,6 +38,7 @@ export const prerenderHead = (route) => {
       description: post.excerpt || 'Thoughts and things I\'m learning.',
       path: route,
       type: 'article',
+      image: shareImage(post.slug),
     }
   }
 
@@ -44,7 +46,7 @@ export const prerenderHead = (route) => {
   const project = projectId && projects.find((item) => item.id === projectId)
   const detail = projectId && projectDetails[projectId]
   if (project && detail?.hasPage) {
-    return { title: `${project.title}, Ethan Gao`, description: project.desc, path: route, type: 'article' }
+    return { title: `${project.title}, Ethan Gao`, description: project.desc, path: route, type: 'article', image: `/og/${projectId}.jpg` }
   }
 
   return {

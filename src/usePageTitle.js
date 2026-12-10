@@ -42,7 +42,7 @@ export default function usePageTitle(title, {
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:type', type);
     setMeta('property', 'og:url', canonicalUrl);
-    setMeta('name', 'twitter:card', 'summary');
+    setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', title);
   }, [description, path, robots, title, type]);
 }

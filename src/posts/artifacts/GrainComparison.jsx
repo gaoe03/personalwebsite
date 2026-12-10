@@ -70,7 +70,7 @@ export default function GrainComparison() {
                 flexDirection: 'column',
                 justifyContent: 'flex-start',
                 padding: '14px 8px 12px',
-                background: isSel ? '#faf7f1' : '#fafafa',
+                background: isSel ? '#eef1f4' : '#fafafa',
                 border: `1px solid ${isSel ? '#d4c39a' : '#eee'}`,
                 borderRadius: '8px',
                 cursor: 'pointer',

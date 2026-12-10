@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Play, Youtube } from 'lucide-react';
 import { AmericaMap, HikingTrail, ProjectMockup, TravelMap, WobbleDefs, projects, skills, travelLocations, useWobbleLoop } from '../portfolioVisuals.jsx';
-import { Cover, BlogWobbleDefs } from '../blogArt.jsx';
+import { Cover } from '../blogArt.jsx';
 import posts from '../posts/index.js';
 import usePageTitle from '../usePageTitle.js';
 import { useLabAccent } from './accentTheme.js';
@@ -330,7 +330,6 @@ const LabWriting = () => {
 
   return (
     <section id="writing" className="lab-section lab-writing">
-      <BlogWobbleDefs />
       <header className="lab-section-header">
         <h2>Recent Writing</h2>
         <a href="/blog">read more</a>

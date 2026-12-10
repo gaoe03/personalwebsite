@@ -322,3 +322,359 @@ input[type="number"] {
     padding: 22px;
   }
 }
+
+/* Pocket Room demo card: a small copy of the app's dark viewer and Color panel */
+.pocket-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(96px, 34%);
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #1b1b1d;
+  color: #ececef;
+}
+
+.pocket-demo-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 6px;
+}
+
+.pocket-demo-viewer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #141416;
+}
+
+.pocket-demo-viewer > img,
+.pocket-demo-strip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pocket-demo-warmth {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.pocket-demo-strip {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.pocket-demo-strip button {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 4px;
+  background: #141416;
+  opacity: .62;
+  cursor: pointer;
+  transition: opacity 140ms ease, box-shadow 140ms ease;
+}
+
+.pocket-demo-strip button:hover,
+.pocket-demo-strip button.is-active {
+  opacity: 1;
+}
+
+.pocket-demo-strip button.is-active {
+  box-shadow: 0 0 0 2px #d8453a;
+}
+
+.pocket-demo-inspector {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  min-width: 0;
+  gap: 4px;
+  padding: 8px 8px 6px;
+  border-radius: 6px;
+  background: #232326;
+}
+
+.pocket-slider {
+  display: grid;
+  gap: 3px;
+  cursor: default;
+}
+
+.pocket-slider-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #b9b9be;
+  font-variant-numeric: tabular-nums;
+}
+
+.pocket-slider-head span:last-child {
+  color: #ececef;
+}
+
+.pocket-slider-track {
+  position: relative;
+  display: block;
+  height: 14px;
+}
+
+.pocket-slider-track::after {
+  position: absolute;
+  top: 11px;
+  left: calc(6px + (100% - 12px) * var(--center, -10));
+  width: 1px;
+  height: 3px;
+  background: #6b6b72;
+  content: '';
+}
+
+.pocket-slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 14px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pocket-slider input::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 1px;
+  background: #3a3a3f;
+}
+
+.pocket-slider input::-moz-range-track {
+  height: 2px;
+  border-radius: 1px;
+  background: #3a3a3f;
+}
+
+.pocket-slider input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border: none;
+  border-radius: 50%;
+  background: #f4f4f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pocket-slider input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #f4f4f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+}
+
+.pocket-slider input:focus-visible {
+  outline: 1px solid #d8453a;
+  outline-offset: 2px;
+}
+
+/* Image Tagger demo card: a small copy of the tag app's light explorer */
+.tagdemo {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  color: #1a1f25;
+}
+
+.tagdemo-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tagdemo-head strong {
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tagdemo-head span {
+  flex-shrink: 0;
+  color: #5f6873;
+  font-size: 11px;
+}
+
+.tagdemo-shuffle {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 3px 8px;
+  border: 1px solid #d9dde2;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1f25;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.tagdemo-menus {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.tagdemo-menu {
+  position: relative;
+}
+
+.tagdemo-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid #d9dde2;
+  border-radius: 6px;
+  background: #fff;
+  color: #1a1f25;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.tagdemo-menu > button.is-on {
+  border-color: #f2651c;
+  background: #fde4d6;
+  color: #9c3a0c;
+}
+
+.tagdemo-chevron {
+  color: #8f97a0;
+  transform: rotate(90deg);
+}
+
+.tagdemo-menu > button.is-on .tagdemo-chevron {
+  color: #c2551a;
+}
+
+.tagdemo-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  display: grid;
+  min-width: 124px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid #d9dde2;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(26, 31, 37, .16);
+}
+
+.tagdemo-popover button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #1a1f25;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tagdemo-popover button:hover {
+  background: #f3f4f6;
+}
+
+.tagdemo-popover button[aria-selected='true'] {
+  background: #fde4d6;
+  color: #9c3a0c;
+}
+
+.tagdemo-popover small {
+  color: #8f97a0;
+  font-size: 10px;
+}
+
+.tagdemo-grid {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  gap: 5px;
+}
+
+.tagdemo-pic {
+  position: relative;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #dfe2e6;
+  animation: tagdemo-in 220ms ease both;
+}
+
+.tagdemo-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tagdemo-pic figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 10px 6px 4px;
+  background: linear-gradient(transparent, rgba(18, 21, 25, .72));
+  color: #fff;
+  font-size: 9.5px;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.tagdemo-pic:hover figcaption {
+  opacity: 1;
+}
+
+@keyframes tagdemo-in {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagdemo-pic {
+    animation: none;
+  }
+}

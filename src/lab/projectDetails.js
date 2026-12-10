@@ -155,16 +155,28 @@ export const projectDetails = {
       },
     ],
   },
+  'pocket-room': {
+    meta: [
+      ['Role', 'Design, Electron app, color pipeline'],
+      ['Team', 'Solo'],
+      ['Tools', 'Electron, JavaScript, WebGL, FFmpeg, Swift'],
+    ],
+    highlights: [
+      { title: 'Why I built it', text: "I wanted a faster way than DJI's Mimo app to get from a camera card full of clips to a few graded ones I could send to friends." },
+      { title: 'Same picture everywhere', text: 'The preview runs on the GPU with the same color math as the export, so a clip looks the same in the app and in the file I send.' },
+      { title: 'Hands off the footage', text: "It reads the recording profile from each file and applies DJI's log conversion automatically. Edits live in the app, and the original clips are never moved or changed." },
+    ],
+  },
   'image-tagger': {
     meta: [
       ['Role', 'Taxonomy design, model integration, Python'],
       ['Team', 'Solo'],
-      ['Tools', 'Python, Gemini API, OpenAI API, Discord.py'],
+      ['Tools', 'Python, Swift, OpenAI API'],
     ],
     highlights: [
       { title: 'Saving the archive', text: 'Twitter made likes private and put the API behind a paywall, so I downloaded my liked posts before losing access. That left me 10,000 saved art references with no usernames or context to search by.' },
-      { title: 'Making tags consistent', text: 'Vision models tag every image against a fixed vocabulary of subjects, mediums, palettes, and composition, so labels stay consistent across the whole archive.' },
-      { title: 'Searching from memory', text: 'I can search loose phrases like "sunset landscapes with warm colors" and recover images I only half remember.' },
+      { title: 'One entry per character', text: 'Every tag comes from a fixed list, and each character in a picture gets its own entry. A search for "black cat" finds one character that is both instead of a black dog next to a white cat.' },
+      { title: 'Coming back to old likes', text: 'A Mac app browses the archive by artist, month and tag, and its Sync button pulls in new likes and tags them.' },
     ],
   },
   tweetfetch: {

@@ -87,7 +87,10 @@ const projects = [
     id: 'erewhon', title: 'Erewhon Smoothie Archive', desc: 'An illustrated archive of Erewhon smoothies from 2021 onward', tech: ['JavaScript', 'Algolia', 'GitHub Actions'], link: 'https://erewhon.vercel.app/', repo: 'https://github.com/gaoe03/erewhon', live: true, type: 'Jul 2026',
     category: 'Web App' },
   {
-    id: 'image-tagger', title: 'Image Tagger', desc: 'Searches a 10,000-image art reference archive I saved from Twitter', tech: ['Python', 'Gemini API', 'OpenAI API', 'Discord.py'], type: 'Nov 2025',
+    id: 'pocket-room', title: 'Pocket Room', desc: 'A Mac app that grades and exports clips from my DJI Osmo Pocket', tech: ['Electron', 'JavaScript', 'WebGL', 'FFmpeg', 'Swift'], repo: 'https://github.com/gaoe03/pocket-room', type: 'Sep 2026',
+    category: 'Mac App' },
+  {
+    id: 'image-tagger', title: 'Image Tagger', desc: 'Searches a 10,000-image art reference archive I saved from Twitter', tech: ['Python', 'Swift', 'OpenAI API'], type: 'Nov 2025',
     category: 'Personal Tool' },
   {
     id: 'tweetfetch', title: 'TweetFetch', desc: 'Discord bot for browsing and searching archived Twitter likes', tech: ['Python', 'Discord.py', 'AsyncIO'], link: 'https://github.com/gaoe03/TweetFetch', type: 'Mar 2025',
@@ -99,7 +102,7 @@ const projects = [
     id: 'stockx-guess', title: 'StockX Guess', desc: 'Browser game where you guess sneaker market prices', tech: ['JavaScript', 'HTML', 'CSS'], link: 'https://github.com/pyangmain/Sneaker-Price-Guessing-Game', type: 'Aug 2022',
     category: 'Web Game' },
   {
-    id: 'cybercredit', title: 'CyberCredit', desc: 'On-chain credit scoring for DeFi lending protocols', tech: ['JavaScript', 'TypeScript', 'Etherscan API', 'CyberConnect API'], type: 'Mar 2022',
+    id: 'cybercredit', title: 'CyberCredit', desc: 'On-chain credit scoring for DeFi lending protocols', tech: ['JavaScript', 'TypeScript', 'Etherscan API', 'CyberConnect API'], link: 'https://github.com/gaoe03/cybercredit', type: 'Mar 2022',
     category: 'Hackathon' }
 ];
 
@@ -853,89 +856,139 @@ const CyberCreditMockup = ({ labVariant = false }) => {
 };
 
 // Desktop versions with taller images
-const ImageTaggerMockupDesktop = ({ labVariant = false }) => {
-  const [currentImage, setCurrentImage] = useState(0);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [showTags, setShowTags] = useState(true);
+// Image Tagger demo: a small copy of the tag app's explorer, using food and night shots from gao life.
+const TAG_PICTURES = [
+  { id: 'burger', label: 'Cheeseburger at JB\'s', food: 'burger', place: 'Tokyo' },
+  { id: 'wagyu-smoke', label: 'Beef under a smoke dome', food: 'beef', place: 'Tokyo' },
+  { id: 'beef-yolk', label: 'Yolk over seared beef', food: 'beef', place: 'Tokyo' },
+  { id: 'tokyo-night', label: 'Shibuya at night', food: null, place: 'Tokyo' },
+  { id: 'hot-dog', label: 'Hot dog on a black bun', food: 'hot dog', place: 'Akita' },
+  { id: 'set-meal', label: 'Set meal', food: 'set meal', place: 'Akita' },
+  { id: 'seafood-bowl', label: 'Seafood bowl', food: 'seafood', place: 'Aomori' },
+  { id: 'apple-pie', label: 'Apple pie and soft serve', food: 'dessert', place: 'Aomori' },
+  { id: 'marmalade-bread', label: 'Marmalade bread', food: 'dessert', place: 'Hokkaido' },
+];
 
-  const images = labVariant ? [
-    { bg: 'linear-gradient(135deg, var(--project-demo-accent-soft, #dce7df), var(--project-demo-pastel-two, #A8D8EA))', tags: ['landscape', 'cool palette', 'soft light'] },
-    { bg: 'repeating-radial-gradient(circle at 30% 60%, var(--project-demo-accent, #4A7C59) 0 2px, transparent 3px 9px), linear-gradient(145deg, var(--project-demo-pastel-one, #E8B4B8), var(--project-demo-accent-wash, #f5ece8))', tags: ['character', 'warm palette', 'linework'] },
-    { bg: 'repeating-linear-gradient(45deg, transparent 0 9px, color-mix(in srgb, var(--project-demo-accent, #4A7C59) 35%, transparent) 10px 12px), linear-gradient(135deg, var(--project-demo-pastel-three, #AA96DA), var(--project-demo-accent-soft, #dce7df))', tags: ['abstract', 'shape study', 'texture'] },
-  ] : [
-    { bg: '#E8B4B8', tags: ['sunset', 'warm tones', 'landscape'] },
-    { bg: '#A8D8EA', tags: ['character', 'blue palette', 'digital art'] },
-    { bg: '#AA96DA', tags: ['abstract', 'purple', 'geometric'] },
-  ];
+const TAG_MENUS = [
+  { key: 'food', label: 'Food', any: 'Any food' },
+  { key: 'place', label: 'Place', any: 'Anywhere' },
+];
 
-  const handleAnalyze = () => {
-    setIsAnalyzing(true);
-    setShowTags(false);
-    setTimeout(() => {
-      setShowTags(true);
-      setIsAnalyzing(false);
-      setCurrentImage((currentImage + 1) % images.length);
-    }, 600);
+const tagColumns = (count) => {
+  if (count <= 1) return 1;
+  if (count === 2 || count === 4) return 2;
+  return 3;
+};
+
+const ImageTaggerMockupDesktop = () => {
+  const [filters, setFilters] = useState({ food: null, place: null });
+  const [openMenu, setOpenMenu] = useState(null);
+  const [order, setOrder] = useState(() => TAG_PICTURES.map((picture) => picture.id));
+  const [popoverHeight, setPopoverHeight] = useState(200);
+  const menuRef = useRef(null);
+  const rootRef = useRef(null);
+
+  // Keep an open menu inside the card: it may only grow down to the card's bottom edge, then it scrolls.
+  useEffect(() => {
+    if (!openMenu || !rootRef.current || !menuRef.current) return;
+    const root = rootRef.current.getBoundingClientRect();
+    const menus = menuRef.current.getBoundingClientRect();
+    setPopoverHeight(Math.max(80, Math.min(200, root.bottom - menus.bottom - 10)));
+  }, [openMenu]);
+
+  useEffect(() => {
+    if (!openMenu) return undefined;
+    const close = (event) => {
+      if (event.type === 'keydown' && event.key !== 'Escape') return;
+      if (event.type === 'pointerdown' && menuRef.current && menuRef.current.contains(event.target)) return;
+      setOpenMenu(null);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [openMenu]);
+
+  const matches = (picture, current = filters) => (!current.food || picture.food === current.food) && (!current.place || picture.place === current.place);
+  const shown = order.map((id) => TAG_PICTURES.find((picture) => picture.id === id)).filter((picture) => matches(picture));
+  const title = filters.food && filters.place ? `${filters.food} in ${filters.place}` : filters.food || filters.place || 'Japan';
+  const columns = tagColumns(shown.length);
+
+  // Each menu lists only choices that still have pictures with the other filter on, most pictures first.
+  const choicesFor = (key) => {
+    const counts = new Map();
+    TAG_PICTURES.forEach((picture) => {
+      if (!picture[key] || !matches(picture, { ...filters, [key]: null })) return;
+      counts.set(picture[key], (counts.get(picture[key]) || 0) + 1);
+    });
+    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   };
 
-  const image = images[currentImage];
+  const choose = (key, value) => {
+    setFilters((current) => ({ ...current, [key]: value }));
+    setOpenMenu(null);
+  };
+
+  const shuffle = () => {
+    setOrder((current) => {
+      const next = [...current];
+      for (let i = next.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+      return next;
+    });
+  };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-      {/* Image display - taller for desktop */}
-      <div style={{ borderRadius: '12px', overflow: 'hidden', position: 'relative', height: '45%', minHeight: '100px', flexShrink: 0, boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.1)' }}>
-        <div style={{ width: '100%', height: '100%', background: image.bg }} />
-        {labVariant && <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(var(--project-demo-accent, #4A7C59) 1.2px, transparent 1.6px)', backgroundSize: '7px 7px', WebkitMaskImage: 'radial-gradient(circle at 26% 56%, #000 0 12%, transparent 68%)', maskImage: 'radial-gradient(circle at 26% 56%, #000 0 12%, transparent 68%)', opacity: 0.78 }} aria-hidden="true" />}
-        {isAnalyzing && (
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ color: '#fff', fontSize: '11px' }}>Analyzing...</span>
-          </div>
-        )}
+    <div className="tagdemo" ref={rootRef}>
+      <div className="tagdemo-head">
+        <strong>{title}</strong>
+        <span>{shown.length === 1 ? '1 picture' : `${shown.length} pictures`}</span>
+        <button type="button" className="tagdemo-shuffle" onClick={shuffle}>Shuffle</button>
       </div>
-
-      {/* Generated tags */}
-      <div aria-live="polite" aria-atomic="true" style={{ background: 'var(--project-demo-surface, #f1f3f1)', borderRadius: '10px', padding: '12px', marginTop: '12px', flexShrink: 0 }}>
-        <div style={{ fontSize: '9px', color: '#666d69', marginBottom: '8px' }}>Generated Tags:</div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-          {showTags && image.tags.map((tag, i) => (
-            <span
-              key={tag}
-              style={{
-                background: 'var(--project-demo-control, #3479b7)',
-                color: 'var(--project-demo-control-text, #f7fbff)',
-                fontSize: '10px',
-                padding: '4px 10px',
-                borderRadius: '3px',
-                animation: `fadeIn 0.3s ease ${i * 0.1}s both`,
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+      <div className="tagdemo-menus" ref={menuRef}>
+        {TAG_MENUS.map((menu) => {
+          const value = filters[menu.key];
+          return (
+            <div key={menu.key} className="tagdemo-menu">
+              <button
+                type="button"
+                className={value ? 'is-on' : ''}
+                aria-haspopup="listbox"
+                aria-expanded={openMenu === menu.key}
+                onClick={() => setOpenMenu(openMenu === menu.key ? null : menu.key)}
+              >
+                {value ? `${menu.label}: ${value}` : menu.label}
+                <ChevronRight size={11} className="tagdemo-chevron" aria-hidden="true" />
+              </button>
+              {openMenu === menu.key && (
+                <div className="tagdemo-popover" role="listbox" aria-label={menu.label} style={{ maxHeight: popoverHeight }}>
+                  <button type="button" role="option" aria-selected={!value} onClick={() => choose(menu.key, null)}>
+                    <span>{menu.any}</span>
+                  </button>
+                  {choicesFor(menu.key).map(([choice, count]) => (
+                    <button type="button" role="option" key={choice} aria-selected={value === choice} onClick={() => choose(menu.key, choice)}>
+                      <span>{choice}</span>
+                      <small>{count}</small>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
-
-      {/* Analyze button */}
-      <button
-        type="button"
-        onClick={handleAnalyze}
-        disabled={isAnalyzing}
-        style={{
-          marginTop: '10px',
-          width: '100%',
-          background: isAnalyzing ? '#ccc' : 'var(--project-demo-control, #3479b7)',
-          border: 'none',
-          borderRadius: '8px',
-          padding: '10px 8px',
-          color: isAnalyzing ? '#555' : 'var(--project-demo-control-text, #f7fbff)',
-          fontSize: '11px',
-          fontWeight: '600',
-          cursor: isAnalyzing ? 'default' : 'pointer',
-          flexShrink: 0,
-        }}
-      >
-        {isAnalyzing ? 'Analyzing...' : 'Analyze Next Image'}
-      </button>
+      <div className="tagdemo-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${Math.ceil(shown.length / columns)}, minmax(0, 1fr))` }}>
+        {shown.map((picture) => (
+          <figure key={picture.id} className="tagdemo-pic">
+            <img src={`/projects/image-tagger/${picture.id}.jpg`} alt={picture.label} />
+            <figcaption>{[picture.food, picture.place].filter(Boolean).join(', ')}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   );
 };
@@ -1257,6 +1310,112 @@ const PrecinctMockup = ({ labVariant = false }) => {
   );
 };
 
+// Pocket Room demo: a small copy of the app's viewer and Color sliders, using frames from gao life.
+const POCKET_FRAMES = [
+  { id: 'swan-boats', label: 'Swan boats in Akita' },
+  { id: 'hot-pot', label: 'Hot pot in Kunming' },
+  { id: 'vending-machine', label: 'Apple vending machine in Aomori' },
+  { id: 'station-mascots', label: 'Station mascots in Hirosaki' },
+];
+
+const POCKET_DEFAULTS = { look: 100, exposure: 0, warmth: 0, saturation: 0 };
+const POCKET_DEAD_ZONE = 40;
+
+const pocketFilter = ({ look, exposure, saturation }) => {
+  const strength = look / 100;
+  const sat = (0.35 + 0.65 * strength) * (1 + saturation / 100);
+  const contrast = 0.62 + 0.38 * strength;
+  const brightness = (1.1 - 0.1 * strength) * (1 + exposure * 0.22);
+  return `saturate(${sat.toFixed(3)}) contrast(${contrast.toFixed(3)}) brightness(${brightness.toFixed(3)})`;
+};
+
+// A range slider that holds at its center for a few pixels, like the app's sliders.
+const PocketSlider = ({ label, value, onChange, min, max, step, center, defaultValue, format }) => {
+  const span = max - min;
+  const centerRaw = center === undefined ? null : ((center - min) / span) * 1000;
+  const toRaw = (v) => {
+    if (centerRaw === null) return ((v - min) / span) * 1000;
+    if (v === center) return centerRaw;
+    const side = v > center ? 1 : -1;
+    const half = side > 0 ? 1000 - centerRaw : centerRaw;
+    const reach = side > 0 ? max - center : center - min;
+    return centerRaw + side * (POCKET_DEAD_ZONE + (Math.abs(v - center) / reach) * (half - POCKET_DEAD_ZONE));
+  };
+  const fromRaw = (raw) => {
+    if (centerRaw === null) return Math.round((min + (raw / 1000) * span) / step) * step;
+    const offset = raw - centerRaw;
+    if (Math.abs(offset) <= POCKET_DEAD_ZONE) return center;
+    const side = offset > 0 ? 1 : -1;
+    const half = side > 0 ? 1000 - centerRaw : centerRaw;
+    const reach = side > 0 ? max - center : center - min;
+    const steps = Math.max(1, Math.round(((Math.abs(offset) - POCKET_DEAD_ZONE) / (half - POCKET_DEAD_ZONE)) * reach / step));
+    return Number((center + side * steps * step).toFixed(2));
+  };
+
+  return (
+    <label className="pocket-slider" onDoubleClick={() => onChange(defaultValue)}>
+      <span className="pocket-slider-head">
+        <span>{label}</span>
+        <span>{format(value)}</span>
+      </span>
+      <span className="pocket-slider-track" style={centerRaw === null ? undefined : { '--center': centerRaw / 1000 }}>
+        <input
+          type="range"
+          min="0"
+          max="1000"
+          value={toRaw(value)}
+          onChange={(event) => onChange(fromRaw(Number(event.target.value)))}
+          aria-valuetext={format(value)}
+        />
+      </span>
+    </label>
+  );
+};
+
+const PocketRoomMockup = () => {
+  const [frameIndex, setFrameIndex] = useState(0);
+  const [grade, setGrade] = useState(POCKET_DEFAULTS);
+  const frame = POCKET_FRAMES[frameIndex];
+  const filter = pocketFilter(grade);
+  const warmthStyle = {
+    background: grade.warmth >= 0 ? '#ff9a3c' : '#3c8cff',
+    opacity: (Math.abs(grade.warmth) / 100) * 0.55,
+  };
+  const set = (key) => (value) => setGrade((current) => ({ ...current, [key]: value }));
+  const signed = (digits) => (v) => (v > 0 ? `+${v.toFixed(digits)}` : v.toFixed(digits));
+
+  return (
+    <div className="pocket-demo">
+      <div className="pocket-demo-main">
+        <div className="pocket-demo-viewer">
+          <img src={`/projects/pocket-room/${frame.id}.jpg`} alt={frame.label} style={{ filter }} />
+          <div className="pocket-demo-warmth" style={warmthStyle} aria-hidden="true" />
+        </div>
+        <div className="pocket-demo-strip" role="group" aria-label="Clips">
+          {POCKET_FRAMES.map((item, index) => (
+            <button
+              type="button"
+              key={item.id}
+              onClick={() => setFrameIndex(index)}
+              aria-label={`Show ${item.label}`}
+              aria-pressed={index === frameIndex}
+              className={index === frameIndex ? 'is-active' : ''}
+            >
+              <img src={`/projects/pocket-room/${item.id}.jpg`} alt="" />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="pocket-demo-inspector">
+        <PocketSlider label="Look" value={grade.look} onChange={set('look')} min={0} max={100} step={1} defaultValue={100} format={(v) => `${v}%`} />
+        <PocketSlider label="Exposure" value={grade.exposure} onChange={set('exposure')} min={-2} max={2} step={0.1} center={0} defaultValue={0} format={signed(1)} />
+        <PocketSlider label="Warmth" value={grade.warmth} onChange={set('warmth')} min={-100} max={100} step={1} center={0} defaultValue={0} format={signed(0)} />
+        <PocketSlider label="Saturation" value={grade.saturation} onChange={set('saturation')} min={-100} max={100} step={1} center={0} defaultValue={0} format={signed(0)} />
+      </div>
+    </div>
+  );
+};
+
 const ProjectMockup = ({ projectId, frameless = false }) => {
   const mockupStyle = {
     position: 'relative',
@@ -1283,8 +1442,10 @@ const ProjectMockup = ({ projectId, frameless = false }) => {
         return <PrecinctMockup labVariant={frameless} />;
       case 'erewhon':
         return <ErewhonMockup labVariant={frameless} />;
+      case 'pocket-room':
+        return <PocketRoomMockup />;
       case 'image-tagger':
-        return <ImageTaggerMockupDesktop labVariant={frameless} />;
+        return <ImageTaggerMockupDesktop />;
       case 'tweetfetch':
         return <TweetFetchMockupDesktop labVariant={frameless} />;
       case 'synth':

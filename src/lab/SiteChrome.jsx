@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
 
 export const portfolioNavLinks = [
   { label: 'Projects', href: '/#projects' },
@@ -9,12 +9,13 @@ export const portfolioNavLinks = [
   { label: 'Contact', href: '/#contact' },
 ];
 
+// Follows the pointer by closing 35% of the gap each frame, so it keeps up
+// without the drag of a spring.
+const CURSOR_FOLLOW = 0.35;
+
 export const CustomCursor = () => {
   const reducedMotion = useReducedMotion();
-  const pointerX = useMotionValue(-40);
-  const pointerY = useMotionValue(-40);
-  const x = useSpring(pointerX, { stiffness: 650, damping: 42, mass: 0.28 });
-  const y = useSpring(pointerY, { stiffness: 650, damping: 42, mass: 0.28 });
+  const cursorRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [overAction, setOverAction] = useState(false);
 
@@ -22,9 +23,38 @@ export const CustomCursor = () => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     if (!finePointer.matches || reducedMotion) return undefined;
 
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let frame = 0;
+    let placed = false;
+
+    const place = () => {
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      }
+    };
+    const follow = () => {
+      currentX += (targetX - currentX) * CURSOR_FOLLOW;
+      currentY += (targetY - currentY) * CURSOR_FOLLOW;
+      place();
+      frame = Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1
+        ? requestAnimationFrame(follow)
+        : 0;
+    };
+
     const handleMove = (event) => {
-      pointerX.set(event.clientX);
-      pointerY.set(event.clientY);
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!placed) {
+        // Start on the pointer instead of flying in from the corner.
+        currentX = targetX;
+        currentY = targetY;
+        placed = true;
+        place();
+      }
+      if (!frame) frame = requestAnimationFrame(follow);
       setVisible(true);
     };
     const handleTarget = (event) => {
@@ -37,20 +67,22 @@ export const CustomCursor = () => {
     document.documentElement.addEventListener('mouseleave', handleLeave);
 
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', handleMove);
       document.removeEventListener('pointerover', handleTarget);
       document.documentElement.removeEventListener('mouseleave', handleLeave);
     };
-  }, [pointerX, pointerY, reducedMotion]);
+  }, [reducedMotion]);
 
   return (
-    <motion.div
+    <div
+      ref={cursorRef}
       className={`lab-custom-cursor${overAction ? ' is-action' : ''}`}
-      style={{ x, y, opacity: visible ? 1 : 0 }}
+      style={{ opacity: visible ? 1 : 0 }}
       aria-hidden="true"
     >
       <span />
-    </motion.div>
+    </div>
   );
 };
 

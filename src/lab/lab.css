@@ -751,7 +751,6 @@
 .lab-notes-intro > p {
   margin: 0;
   color: #343937;
-  font-family: Georgia, serif;
   font-size: clamp(1.15rem, 2.1vw, 1.45rem);
   line-height: 1.52;
 }
@@ -882,7 +881,6 @@
 
 .lab-project-detail-title > p {
   color: #414744;
-  font-family: Georgia, serif;
   font-size: clamp(1.15rem, 2vw, 1.55rem);
   line-height: 1.45;
 }
@@ -995,7 +993,6 @@
 .lab-project-note-copy p {
   margin: 0;
   color: #323735;
-  font-family: Georgia, serif;
   font-size: clamp(1rem, 1.65vw, 1.2rem);
   line-height: 1.62;
 }

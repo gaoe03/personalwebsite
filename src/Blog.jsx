@@ -1,10 +1,8 @@
-import { useRef } from 'react';
 import { Link } from 'react-router';
 import posts from './posts/index.js';
 import usePageTitle from './usePageTitle.js';
 import BlogNav from './BlogNav.jsx';
-import { useWobbleLoop } from './portfolioVisuals.jsx';
-import { BlogWobbleDefs, Cover } from './blogArt.jsx';
+import { Cover } from './blogArt.jsx';
 import { useLabAccent } from './lab/accentTheme.js';
 import { CustomCursor } from './lab/SiteChrome.jsx';
 import './blog.css';
@@ -27,15 +25,12 @@ export default function Blog() {
     description: "Thoughts and things I'm learning.",
     path: '/blog',
   });
-  const rootRef = useRef(null);
   useLabAccent();
-  useWobbleLoop(rootRef);
   const visible = posts.filter((p) => p.status !== 'draft');
   const [feature, ...rest] = visible;
 
   return (
-    <div ref={rootRef} className="lab-page blog-page">
-      <BlogWobbleDefs />
+    <div className="lab-page blog-page">
       <CustomCursor />
       <BlogNav />
 

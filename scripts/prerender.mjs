@@ -18,6 +18,7 @@ const withHead = (html, head) => {
   const title = escapeHtml(head.title)
   const robots = escapeHtml(head.robots || 'index, follow')
   const canonical = escapeHtml(new URL(head.path, siteUrl).href)
+  const image = escapeHtml(new URL(head.image || '/og/home.jpg', siteUrl).href)
   // The template has no description tags, so add them only for routes that set one.
   const descriptionTags = head.description
     ? ['name="description"', 'property="og:description"', 'name="twitter:description"']
@@ -31,6 +32,8 @@ const withHead = (html, head) => {
     .replace(/(<meta property="og:type" content=")[^"]*(" \/>)/, `$1${escapeHtml(head.type || 'website')}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(" \/>)/, `$1${canonical}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, `$1${title}$2`)
+    .replace(/(<meta property="og:image" content=")[^"]*(" \/>)/, `$1${image}$2`)
+    .replace(/(<meta name="twitter:image" content=")[^"]*(" \/>)/, `$1${image}$2`)
     .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />`)
 }
 
