@@ -364,11 +364,11 @@ const skills = {
 };
 
 // Interactive mockup for TweetFetch - Discord bot slideshow
-const useTypedCommand = (command, animate) => {
-  const [typedCommand, setTypedCommand] = useState(animate ? '' : command);
+const useTypedCommand = (command) => {
+  const [typedCommand, setTypedCommand] = useState('');
 
   useEffect(() => {
-    if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTypedCommand(command);
       return undefined;
     }
@@ -389,23 +389,23 @@ const useTypedCommand = (command, animate) => {
 
     timer = window.setTimeout(typeNextCharacter, 240);
     return () => window.clearTimeout(timer);
-  }, [animate, command]);
+  }, [command]);
 
   return typedCommand;
 };
 
 // Interactive mockup for Synth - Discord bot text generation
-const SynthMockup = ({ labVariant = false }) => {
+const SynthMockup = () => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [completionIndex, setCompletionIndex] = useState(0);
   const [displayedCompletion, setDisplayedCompletion] = useState('');
   const [generationRun, setGenerationRun] = useState(0);
   const [selectedEngine, setSelectedEngine] = useState(0);
-  const [typedPrompt, setTypedPrompt] = useState(labVariant ? '' : 'The best');
+  const [typedPrompt, setTypedPrompt] = useState('');
 
   const engines = ['GPT-3', 'CodeGen', 'FairseqGPT'];
   const prompt = 'The best';
-  const promptIsReady = !labVariant || typedPrompt === prompt;
+  const promptIsReady = typedPrompt === prompt;
 
   const completions = [
     'The best time to visit a ski resort is in the summer. A lot of high end resorts drop their rates drastically because the snow is gone. The mountains look completely different when they are green, and it is a lot quieter than the winter season. You get to relax in peace and soak in the mountains by yourself.',
@@ -420,7 +420,6 @@ const SynthMockup = ({ labVariant = false }) => {
   const completionAfterPrompt = completion.slice(prompt.length).trimStart();
 
   useEffect(() => {
-    if (!labVariant) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTypedPrompt(prompt);
       return undefined;
@@ -441,11 +440,11 @@ const SynthMockup = ({ labVariant = false }) => {
 
     timer = window.setTimeout(typeNextCharacter, 240);
     return () => window.clearTimeout(timer);
-  }, [labVariant]);
+  }, []);
 
   useEffect(() => {
     if (!promptIsReady) return undefined;
-    if (!labVariant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setDisplayedCompletion(completionAfterPrompt);
       setIsGenerating(false);
       return undefined;
@@ -478,7 +477,7 @@ const SynthMockup = ({ labVariant = false }) => {
 
     timer = window.setTimeout(streamNextChunk, generationRun === 0 ? 240 : 140);
     return () => window.clearTimeout(timer);
-  }, [completionAfterPrompt, generationRun, labVariant, promptIsReady]);
+  }, [completionAfterPrompt, generationRun, promptIsReady]);
 
   const handleGenerate = () => {
     if (isGenerating) return;
@@ -487,16 +486,16 @@ const SynthMockup = ({ labVariant = false }) => {
   };
 
   return (
-    <div className={labVariant ? 'synth-mockup' : undefined} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+    <div className="synth-mockup" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       {/* Command input bar */}
-      <div style={{ background: 'var(--project-demo-dark-toolbar, #40444b)', borderRadius: labVariant ? '4px' : '8px', padding: labVariant ? '8px 10px' : '10px 14px', display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+      <div style={{ background: 'var(--project-demo-dark-toolbar, #40444b)', borderRadius: '4px', padding: '8px 10px', display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
         <span style={{ color: 'var(--project-demo-accent-on-dark, #96bee3)', fontSize: '11px', fontWeight: '600' }}>!gen</span>
         <span style={{ color: '#dcddde', fontSize: '11px' }}>{typedPrompt}<span style={{ opacity: typedPrompt.length < prompt.length ? 0.8 : 0 }}>|</span></span>
       </div>
 
       {/* Bot response card */}
-      <div style={{ marginTop: labVariant ? '8px' : '12px', background: 'var(--project-demo-dark, #2f3136)', borderRadius: labVariant ? '3px' : '8px', borderLeft: '4px solid var(--project-demo-accent, #AA96DA)', padding: labVariant ? '8px' : '12px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: labVariant ? '6px' : '8px', flexShrink: 0 }}>
+      <div style={{ /* stripe-ok: copies the color bar Discord draws on a bot message, and Ethan kept the older demos as they are (2026-12-06) */ marginTop: '8px', background: 'var(--project-demo-dark, #2f3136)', borderRadius: '3px', borderLeft: '4px solid var(--project-demo-accent, #AA96DA)', padding: '8px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexShrink: 0 }}>
           <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: 'var(--project-demo-control, #3479b7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <span style={{ color: 'var(--project-demo-control-text, #f7fbff)', fontSize: '8px', fontWeight: '700' }}>S</span>
           </div>
@@ -505,7 +504,7 @@ const SynthMockup = ({ labVariant = false }) => {
         </div>
 
         {/* Engine selector */}
-        <div role="group" aria-label="Text generation engine" style={{ display: 'flex', gap: '6px', marginBottom: labVariant ? '6px' : '8px', flexShrink: 0 }}>
+        <div role="group" aria-label="Text generation engine" style={{ display: 'flex', gap: '6px', marginBottom: '6px', flexShrink: 0 }}>
           {engines.map((engine, i) => (
             <button
               type="button"
@@ -529,8 +528,8 @@ const SynthMockup = ({ labVariant = false }) => {
         </div>
 
         {/* Generated text - shows prompt + completion */}
-        <div aria-live="polite" aria-atomic="true" style={{ flex: 1, background: 'var(--project-demo-dark-soft, #36393f)', borderRadius: labVariant ? '2px' : '6px', padding: labVariant ? '10px' : '10px', minHeight: labVariant ? 0 : '50px', overflow: 'hidden' }}>
-          <p style={{ color: '#dcddde', fontSize: labVariant ? '12px' : '10px', lineHeight: labVariant ? 1.5 : 1.5, margin: 0 }}>
+        <div aria-live="polite" aria-atomic="true" style={{ flex: 1, background: 'var(--project-demo-dark-soft, #36393f)', borderRadius: '2px', padding: '10px', minHeight: 0, overflow: 'hidden' }}>
+          <p style={{ color: '#dcddde', fontSize: '12px', lineHeight: 1.5, margin: 0 }}>
             <span style={{ color: 'var(--project-demo-accent-on-dark, #96bee3)' }}>{prompt}</span>{' '}
             {!promptIsReady ? (
               <span style={{ opacity: 0.5 }}>...</span>
@@ -549,11 +548,11 @@ const SynthMockup = ({ labVariant = false }) => {
           onClick={handleGenerate}
           disabled={isGenerating}
           style={{
-            marginTop: labVariant ? '6px' : '8px',
+            marginTop: '6px',
             background: isGenerating ? '#b8bdba' : 'var(--project-demo-control, #3479b7)',
             border: 'none',
-            borderRadius: labVariant ? '4px' : '6px',
-            padding: labVariant ? '5px 10px' : '6px 12px',
+            borderRadius: '4px',
+            padding: '5px 10px',
             cursor: isGenerating ? 'default' : 'pointer',
             color: isGenerating ? '#4b514e' : 'var(--project-demo-control-text, #f7fbff)',
             fontSize: '10px',
@@ -570,7 +569,7 @@ const SynthMockup = ({ labVariant = false }) => {
 };
 
 // Interactive mockup for StockX Guess - mini price guessing game
-const StockXGuessMockup = ({ labVariant = false }) => {
+const StockXGuessMockup = () => {
   const [guess, setGuess] = useState('');
   const [result, setResult] = useState(null);
   const [currentSneaker, setCurrentSneaker] = useState(0);
@@ -625,7 +624,7 @@ const StockXGuessMockup = ({ labVariant = false }) => {
       <div style={{ display: 'flex', flexDirection: 'column', flex: 1, alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '14px' }}>
         <div style={{ fontSize: '10px', color: '#666d69' }}>Round complete</div>
         <div>
-          <div aria-live="polite" style={{ fontSize: labVariant ? '38px' : '30px', fontWeight: '700', color: 'var(--project-demo-accent, #4A7C59)', lineHeight: 1 }}>{score}/{sneakers.length}</div>
+          <div aria-live="polite" style={{ fontSize: '38px', fontWeight: '700', color: 'var(--project-demo-accent, #4A7C59)', lineHeight: 1 }}>{score}/{sneakers.length}</div>
           <div style={{ marginTop: '7px', fontSize: '11px', color: '#555' }}>Your final score</div>
         </div>
         <button
@@ -641,12 +640,12 @@ const StockXGuessMockup = ({ labVariant = false }) => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-      <div style={{ fontSize: labVariant ? '13px' : '11px', color: '#666d69', textAlign: 'center', marginBottom: '8px', flexShrink: 0, fontWeight: '600' }}>Guess the market price! (±$20)</div>
+      <div style={{ fontSize: '13px', color: '#666d69', textAlign: 'center', marginBottom: '8px', flexShrink: 0, fontWeight: '600' }}>Guess the market price! (±$20)</div>
 
       {/* Sneaker card - centered */}
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ background: sneaker.bg, borderRadius: labVariant ? '8px' : '12px', padding: labVariant ? '18px 30px' : '16px 24px', textAlign: 'center' }}>
-          <div style={{ width: labVariant ? '84px' : '60px', height: labVariant ? '44px' : '35px', background: sneaker.accent, borderRadius: labVariant ? '4px' : '6px', margin: '0 auto 10px', opacity: 0.82 }} />
+        <div style={{ background: sneaker.bg, borderRadius: '8px', padding: '18px 30px', textAlign: 'center' }}>
+          <div style={{ width: '84px', height: '44px', background: sneaker.accent, borderRadius: '4px', margin: '0 auto 10px', opacity: 0.82 }} />
           <div style={{ fontSize: '11px', fontWeight: '600', color: '#555' }}>{sneaker.name}</div>
         </div>
       </div>
@@ -732,7 +731,7 @@ const CYBER_WALLETS = [
 ];
 
 // Interactive mockup for CyberCredit - animated dashboard
-const CyberCreditMockup = ({ labVariant = false }) => {
+const CyberCreditMockup = () => {
   const [walletIndex, setWalletIndex] = useState(0);
   const [score, setScore] = useState(CYBER_WALLETS[0].score);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -816,7 +815,7 @@ const CyberCreditMockup = ({ labVariant = false }) => {
         <span style={{ fontSize: '9px', color: '#666d69', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>{wallet.address}</span>
       </div>
 
-      {labVariant && <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '9px', padding: '4px 4px 12px' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '9px', padding: '4px 4px 12px' }}>
         {wallet.signals.map((signal, index) => (
           <div key={signal.label}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginBottom: '3px', fontSize: '8px', color: '#666d69' }}>
@@ -828,7 +827,7 @@ const CyberCreditMockup = ({ labVariant = false }) => {
             </div>
           </div>
         ))}
-      </div>}
+      </div>
 
       <button
         type="button"
@@ -993,10 +992,10 @@ const ImageTaggerMockupDesktop = () => {
   );
 };
 
-const TweetFetchMockupDesktop = ({ labVariant = false }) => {
+const TweetFetchMockupDesktop = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [slideVisible, setSlideVisible] = useState(true);
-  const typedCommand = useTypedCommand('compile favartist', labVariant);
+  const typedCommand = useTypedCommand('compile favartist');
 
   const slides = [
     { bg: 'var(--project-demo-pastel-one, #E8B4B8)', text: 'finally finished this piece after 3 weeks' },
@@ -1011,7 +1010,7 @@ const TweetFetchMockupDesktop = ({ labVariant = false }) => {
     window.setTimeout(() => {
       setCurrentSlide((current) => (current + direction + slides.length) % slides.length);
       window.setTimeout(() => setSlideVisible(true), 30);
-    }, labVariant ? 170 : 0);
+    }, 170);
   };
 
   return (
@@ -1023,7 +1022,7 @@ const TweetFetchMockupDesktop = ({ labVariant = false }) => {
       </div>
 
       {/* Bot response card */}
-      <div style={{ marginTop: '8px', background: 'var(--project-demo-dark, #2f3136)', borderRadius: '8px', borderLeft: '4px solid var(--project-demo-accent-on-dark, #96bee3)', padding: '10px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: labVariant ? 'center' : 'flex-start', minHeight: 0 }}>
+      <div style={{ /* stripe-ok: copies the color bar Discord draws on a bot message, and Ethan kept the older demos as they are (2026-12-06) */ marginTop: '8px', background: 'var(--project-demo-dark, #2f3136)', borderRadius: '8px', borderLeft: '4px solid var(--project-demo-accent-on-dark, #96bee3)', padding: '10px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
           <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: 'var(--project-demo-control, #3479b7)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <span style={{ color: 'var(--project-demo-control-text, #f7fbff)', fontSize: '8px', fontWeight: '700' }}>TF</span>
@@ -1039,11 +1038,11 @@ const TweetFetchMockupDesktop = ({ labVariant = false }) => {
 
         {/* Image + metadata */}
         <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <div style={{ borderRadius: labVariant ? '2px' : '8px', overflow: 'hidden', height: '70px', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.15)', opacity: slideVisible ? 1 : 0, transform: slideVisible ? 'translateX(0)' : 'translateX(-12px)', transition: labVariant ? 'opacity 170ms ease, transform 170ms ease' : 'none' }}>
+          <div style={{ borderRadius: '2px', overflow: 'hidden', height: '70px', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.15)', opacity: slideVisible ? 1 : 0, transform: slideVisible ? 'translateX(0)' : 'translateX(-12px)', transition: 'opacity 170ms ease, transform 170ms ease' }}>
             <div style={{ width: '100%', height: '100%', background: currentArt.bg }} />
           </div>
           {/* Tweet text */}
-          <div style={{ background: 'var(--project-demo-dark-soft, #36393f)', borderRadius: labVariant ? '2px' : '6px', padding: '6px', opacity: slideVisible ? 1 : 0, transition: labVariant ? 'opacity 170ms ease' : 'none' }}>
+          <div style={{ background: 'var(--project-demo-dark-soft, #36393f)', borderRadius: '2px', padding: '6px', opacity: slideVisible ? 1 : 0, transition: 'opacity 170ms ease' }}>
             <div style={{ fontSize: '9px', color: '#a6abb0' }}>{currentArt.text}</div>
           </div>
         </div>
@@ -1062,95 +1061,39 @@ const TweetFetchMockupDesktop = ({ labVariant = false }) => {
 };
 
 // Stylized mockup illustrations for each project
-// Mockup for the Erewhon Smoothie Archive — an abstract, interactive ingredients grid.
-// Real wobbly fruit icons; click one to open an abstracted ingredient "profile".
-const EW = { ink: '#2A2118', red: '#D8503C', pink: '#F2A7BB', magenta: '#D9568C', yellow: '#F0C24F', orange: '#E8893D', peach: '#F0A284', green: '#5E8C4F', deep: '#3F6B4F', lime: '#A4BE6C', blue: '#4F7BC0', purple: '#7B5AA6', brown: '#8A5A3B', cocoa: '#5C4030', tan: '#D9B98C', cream: '#F6EDD8' };
-const EWS = `stroke="${EW.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
-const EWS2 = `stroke="${EW.ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
-const EW_FRUITS = [
-  { c: EW.red, svg: `<path d="M32 58 C16 50 10 34 16 26 C22 19 42 19 48 26 C54 34 48 50 32 58 Z" fill="${EW.red}" ${EWS}/><path d="M22 22 L27 11 L31 20 Z" fill="${EW.green}" ${EWS}/><path d="M33 20 L37 10 L42 22 Z" fill="${EW.green}" ${EWS}/><path d="M24 33 h.01 M32 36 h.01 M40 33 h.01 M28 45 h.01 M36 45 h.01 M32 50 h.01" stroke="${EW.cream}" stroke-width="3.5" stroke-linecap="round"/>` },
-  { c: EW.yellow, svg: `<path d="M14 14 C9 39 27 55 50 51 C56 50 56 44 50 43 C32 46 22 32 23 15 C23.5 9 14.5 8 14 14 Z" fill="${EW.yellow}" ${EWS}/><path d="M49 46 l3.5 -1" stroke="${EW.cocoa}" stroke-width="4" stroke-linecap="round"/><path d="M16 13 l1 -3.5" stroke="${EW.cocoa}" stroke-width="4" stroke-linecap="round"/>` },
-  { c: EW.blue, svg: `<circle cx="22" cy="41" r="8" fill="${EW.blue}" ${EWS}/><circle cx="41" cy="42" r="8" fill="${EW.blue}" ${EWS}/><circle cx="31" cy="25" r="8" fill="${EW.blue}" ${EWS}/><path d="M29 23 l4 4 M33 23 l-4 4" stroke="${EW.ink}" stroke-width="1.6" stroke-linecap="round"/><path d="M20 39 l4 4 M24 39 l-4 4" stroke="${EW.ink}" stroke-width="1.6" stroke-linecap="round"/><path d="M39 40 l4 4 M43 40 l-4 4" stroke="${EW.ink}" stroke-width="1.6" stroke-linecap="round"/>` },
-  { c: EW.orange, svg: `<path d="M18 41 C13 27 27 13 40 15 C52 17 53 33 43 44 C34 53 22 53 18 41 Z" fill="${EW.orange}" ${EWS}/><path d="M38 19 C46 22 49 31 44 39" stroke="${EW.red}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".65"/><path d="M40 13 Q47 6 53 9 Q48 15 40 13 Z" fill="${EW.green}" ${EWS}/>` },
-  { c: EW.yellow, svg: `<path d="M24 23 L28 8 L32 20 L36 6 L40 23" fill="${EW.green}" ${EWS}/><ellipse cx="32" cy="40" rx="14" ry="17" fill="${EW.yellow}" ${EWS}/><path d="M24 31 l15 17 M21 40 l11 13 M40 31 l-15 17 M43 40 l-11 13" ${EWS2} fill="none"/>` },
-  { c: EW.red, svg: `<path d="M24 36 C24 22 34 14 46 10" stroke="${EW.deep}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M42 38 C40 26 42 18 46 10" stroke="${EW.deep}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 10 Q56 8 58 16 Q50 18 46 10 Z" fill="${EW.green}" ${EWS}/><circle cx="23" cy="44" r="9" fill="${EW.red}" ${EWS}/><circle cx="42" cy="46" r="9" fill="${EW.red}" ${EWS}/>` },
-  { c: EW.orange, svg: `<circle cx="32" cy="34" r="20" fill="${EW.orange}" ${EWS}/><circle cx="32" cy="34" r="13" fill="${EW.peach}" ${EWS2}/><path d="M32 34 L32 21 M32 34 L43 27 M32 34 L43 41 M32 34 L32 47 M32 34 L21 41 M32 34 L21 27" ${EWS2} fill="none" opacity=".5"/>` },
-  { c: EW.deep, svg: `<path d="M32 8 C21 8 15 22 15 36 C15 48 22 56 32 56 C42 56 49 48 49 36 C49 22 43 8 32 8 Z" fill="${EW.deep}" ${EWS}/><path d="M32 13 C24 13 19 24 19 36 C19 46 24 52 32 52 C40 52 45 46 45 36 C45 24 40 13 32 13 Z" fill="${EW.lime}" stroke="none"/><circle cx="32" cy="40" r="8" fill="${EW.brown}" ${EWS2}/>` },
-  { c: EW.magenta, svg: `<ellipse cx="32" cy="39" rx="14" ry="16" fill="${EW.magenta}" ${EWS}/><path d="M21 30 C13 27 9 30 11 35 C16 35 19 34 24 33 Z" fill="${EW.lime}" ${EWS2}/><path d="M43 30 C51 27 55 30 53 35 C48 35 45 34 40 33 Z" fill="${EW.lime}" ${EWS2}/><path d="M24 25 C19 17 13 17 13 23 C18 25 21 27 26 29 Z" fill="${EW.lime}" ${EWS2}/><path d="M40 25 C45 17 51 17 51 23 C46 25 43 27 38 29 Z" fill="${EW.lime}" ${EWS2}/><path d="M32 22 C30 13 25 11 23 15 C27 19 29 22 31 26 Z" fill="${EW.lime}" ${EWS2}/><path d="M32 22 C34 13 39 11 41 15 C37 19 35 22 33 26 Z" fill="${EW.lime}" ${EWS2}/>` },
-  { c: EW.yellow, svg: `<path d="M14 35 Q13 24 26 21 Q43 18 49 28 Q52 34 46 40 Q34 49 22 45 Q15 42 14 35 Z" fill="${EW.yellow}" ${EWS}/><path d="M49 29 l2.5 -1.5 M15 38 l-2.5 1.5" ${EWS} fill="none"/>` },
-  { c: '#7FA84A', svg: `<path d="M14 35 Q13 24 26 21 Q43 18 49 28 Q52 34 46 40 Q34 49 22 45 Q15 42 14 35 Z" fill="#7FA84A" ${EWS}/><path d="M49 29 l2.5 -1.5 M15 38 l-2.5 1.5" ${EWS} fill="none"/>` },
-  { c: EW.magenta, svg: `<path d="M28 14 Q32 8 36 14" stroke="${EW.green}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="22" r="6" fill="${EW.magenta}" ${EWS}/><circle cx="23" cy="31" r="6" fill="${EW.magenta}" ${EWS}/><circle cx="41" cy="31" r="6" fill="${EW.magenta}" ${EWS}/><circle cx="26" cy="42" r="6" fill="${EW.magenta}" ${EWS}/><circle cx="38" cy="42" r="6" fill="${EW.magenta}" ${EWS}/><circle cx="32" cy="51" r="5" fill="${EW.magenta}" ${EWS}/>` },
-  { c: EW.blue, svg: `<path d="M19 25 L25 13 L41 13 L46 25 Z" fill="${EW.tan}" ${EWS}/><path d="M19 25 H46 V53 H19 Z" fill="${EW.cream}" ${EWS}/><path d="M19 39 Q26 35 32.5 39 T46 39" stroke="${EW.blue}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M30 13 L30 8 L36 8 L36 13" ${EWS2} fill="${EW.cream}"/>` },
-  { c: EW.brown, svg: `<path d="M13 34 Q17 24 32 24 Q47 24 51 34 L47 45 Q32 52 17 45 Z" fill="${EW.brown}" ${EWS}/><path d="M15 34 Q22 28 32 28 Q42 28 49 34 Q42 40 32 40 Q22 40 15 34 Z" fill="${EW.cream}" ${EWS2}/><path d="M19 35 Q31 39 45 35" stroke="${EW.tan}" stroke-width="2" fill="none" stroke-linecap="round"/>` },
-  { c: EW.brown, svg: `<path d="M32 10 C21 10 17 23 18 35 C19 49 24 56 32 56 C40 56 45 49 46 35 C47 23 43 10 32 10 Z" fill="${EW.brown}" ${EWS}/><path d="M29 17 Q25 31 30 48" stroke="${EW.tan}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>` },
-];
-const EwFruit = ({ svg, size, labVariant = false }) => (
-  <svg viewBox="0 0 64 64" style={{ width: size, height: size, display: 'block', filter: labVariant ? 'url(#wobble-erewhon)' : 'url(#wobble-calm)', overflow: 'visible' }} dangerouslySetInnerHTML={{ __html: svg }} aria-hidden="true" />
+// Erewhon: pick an ingredient to see how many smoothies use it.
+const EwFruit = ({ svg, size }) => (
+  <svg viewBox="0 0 64 64" style={{ width: size, height: size, display: 'block', filter: 'url(#wobble-erewhon)', overflow: 'visible' }} dangerouslySetInnerHTML={{ __html: svg }} aria-hidden="true" />
 );
-const EwBar = ({ w, h = 5, c = '#d9d9d6' }) => (
-  <span style={{ display: 'block', width: w, height: h, borderRadius: 3, background: c }} />
-);
-const ErewhonMockup = ({ labVariant = false }) => {
+const ErewhonMockup = () => {
   const [sel, setSel] = useState(0);
-  const picks = [0, 1, 3, 2, 7, 12];
-  const f = EW_FRUITS[sel];
   const ingredient = erewhonIngredients[sel];
 
-  if (labVariant) {
-    return (
-      <div className="ew-ingredient-demo">
-        <div className="ew-ingredient-stage" aria-live="polite">
-          <div className="ew-ingredient-stage-art" style={{ background: `color-mix(in srgb, ${ingredient.color} 10%, white)` }}>
-            <EwFruit svg={ingredient.svg} size={82} labVariant />
-          </div>
-          <div className="ew-ingredient-stage-copy">
-            <strong style={{ color: ingredient.color }}>{ingredient.name}</strong>
-            <span>in {ingredient.count} smoothies</span>
-          </div>
-        </div>
-        <div className="ew-ingredient-picks" aria-label="Choose an ingredient">
-          {erewhonIngredients.map((item, index) => (
-            <button
-              type="button"
-              key={item.name}
-              className={index === sel ? 'is-active' : ''}
-              onClick={() => setSel(index)}
-              aria-label={`Show ${item.name}, used in ${item.count} smoothies`}
-              aria-pressed={index === sel}
-              style={{ '--ingredient-color': item.color }}
-            >
-              <EwFruit svg={item.svg} size={34} labVariant />
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, justifyContent: 'center', gap: labVariant ? 16 : 22 }}>
-      {labVariant && <div style={{ color: EW.ink, fontFamily: "'Libre Baskerville', serif", fontSize: 20 }}>Ingredients</div>}
-      {/* big wobbling fruit + a few abstract bars */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-        <div style={{ flexShrink: 0, width: 108, height: 108, borderRadius: 22, background: '#f5f5f3', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <EwFruit svg={f.svg} size={74} labVariant={labVariant} />
+    <div className="ew-ingredient-demo">
+      <div className="ew-ingredient-stage" aria-live="polite">
+        <div className="ew-ingredient-stage-art" style={{ background: `color-mix(in srgb, ${ingredient.color} 10%, white)` }}>
+          <EwFruit svg={ingredient.svg} size={82} />
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
-          <EwBar w="52%" h={12} c={f.c} />
-          {!labVariant && <EwBar w="100%" h={6} c="#d9d9d6" />}
-          {!labVariant && <EwBar w="74%" h={6} c="#d9d9d6" />}
+        <div className="ew-ingredient-stage-copy">
+          <strong style={{ color: ingredient.color }}>{ingredient.name}</strong>
+          <span>in {ingredient.count} smoothies</span>
         </div>
       </div>
-      {/* small row of fruits to pick from */}
-      <div style={{ display: 'flex', gap: 9, justifyContent: 'center', flexShrink: 0 }}>
-        {picks.map((idx) => {
-          const on = sel === idx;
-          return (
-            <button key={idx} onClick={() => setSel(idx)} className="ew-pick" style={{ width: 48, height: 48, borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', border: 'none', ...(on ? { background: `${EW_FRUITS[idx].c}14`, boxShadow: `0 0 0 2px ${EW_FRUITS[idx].c}` } : {}) }}>
-              <EwFruit svg={EW_FRUITS[idx].svg} size={32} labVariant={labVariant} />
-            </button>
-          );
-        })}
+      <div className="ew-ingredient-picks" aria-label="Choose an ingredient">
+        {erewhonIngredients.map((item, index) => (
+          <button
+            type="button"
+            key={item.name}
+            className={index === sel ? 'is-active' : ''}
+            onClick={() => setSel(index)}
+            aria-label={`Show ${item.name}, used in ${item.count} smoothies`}
+            aria-pressed={index === sel}
+            style={{ '--ingredient-color': item.color }}
+          >
+            <EwFruit svg={item.svg} size={34} />
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -1187,125 +1130,62 @@ const appLeanLabel = (share) => {
   if (share >= 0.35) return 'Lean Rep';
   return 'Solid Rep';
 };
-const PRECINCTS = [
-  { name: 'AD 75, ED 14', loc: 'Manhattan, NY', lean: 'D+49', dem: 74, income: '$89k', turnout: '44%', x: '24%', y: '30%' },
-  { name: 'Precinct 0331', loc: 'Houston, TX', lean: 'D+11', dem: 56, income: '$58k', turnout: '52%', x: '67%', y: '25%' },
-  { name: 'Precinct 142', loc: 'McAllen, TX', lean: 'R+1', dem: 49, income: '$41k', turnout: '39%', x: '46%', y: '44%' },
-];
 const LAB_PRECINCTS = labPrecinctShapes.map((precinct) => ({
   ...precinct,
   name: `Precinct ${precinct.id}`,
   loc: 'San Francisco, CA',
   lean: precinct.id === '7516' ? 'D+87' : `D+${Math.round((precinct.dem - 50) * 2)}`,
 }));
-const PrecinctMockup = ({ labVariant = false }) => {
+const PrecinctMockup = () => {
   const [sel, setSel] = useState(0);
-  const [open, setOpen] = useState(labVariant);
-  useEffect(() => {
-    if (labVariant) return undefined;
-    const timer = setTimeout(() => setOpen(true), 550);
-    return () => clearTimeout(timer);
-  }, [labVariant]);
-  const p = labVariant ? LAB_PRECINCTS[sel] : PRECINCTS[sel];
-  const c = precinctColor(p.dem);
+  const p = LAB_PRECINCTS[sel];
 
   return (
     <div style={{ position: 'relative', flex: 1, minHeight: 0, borderRadius: 14, overflow: 'hidden', background: '#edf0ea' }}>
-      {/* map paper: faint grid + a couple soft roads */}
-      {labVariant ? (
-        <div className="precinct-lab-map">
-          <img src="/projects/precinctly/map.png" alt="Street map of Hayes Valley and the San Francisco Civic Center" />
-          <svg className="precinct-lab-boundaries" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-label="San Francisco precinct boundaries">
-            {LAB_PRECINCTS.map((precinct, index) => {
-              const active = index === sel;
-              return (
-                <g
-                  key={precinct.id}
-                  className={active ? 'is-active' : ''}
-                  style={{ '--precinct-color': precinctColor(precinct.dem) }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Open San Francisco precinct ${precinct.id}, ${precinct.lean}`}
-                  aria-pressed={active}
-                  onClick={() => {
+      <div className="precinct-lab-map">
+        <img src="/projects/precinctly/map.png" alt="Street map of Hayes Valley and the San Francisco Civic Center" />
+        <svg className="precinct-lab-boundaries" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-label="San Francisco precinct boundaries">
+          {LAB_PRECINCTS.map((precinct, index) => {
+            const active = index === sel;
+            return (
+              <g
+                key={precinct.id}
+                className={active ? 'is-active' : ''}
+                style={{ '--precinct-color': precinctColor(precinct.dem) }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open San Francisco precinct ${precinct.id}, ${precinct.lean}`}
+                aria-pressed={active}
+                onClick={() => setSel(index)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
                     setSel(index);
-                    setOpen(true);
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      setSel(index);
-                      setOpen(true);
-                    }
-                  }}
-                >
-                  {precinct.shapes.map((shape, shapeIndex) => (
-                    <polygon key={`${precinct.id}-${shapeIndex}`} points={shape.map((point) => point.join(',')).join(' ')} />
-                  ))}
-                </g>
-              );
-            })}
-          </svg>
-        </div>
-      ) : (
-        <>
-          <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(#dde3d8 1px, transparent 1px), linear-gradient(90deg, #dde3d8 1px, transparent 1px)', backgroundSize: '20px 20px', opacity: 0.7 }} />
-          <svg width="100%" height="100%" viewBox="0 0 100 70" preserveAspectRatio="none" style={{ position: 'absolute', inset: 0, display: 'block' }} aria-hidden="true">
-            <path d="M-5 22 C 30 16, 55 34, 105 26" stroke="#d3dacb" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-            <path d="M40 -5 C 44 25, 30 45, 52 75" stroke="#d3dacb" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-          </svg>
-        </>
-      )}
-      {/* precinct pins, colored by lean */}
-      {!labVariant && PRECINCTS.map((pr, i) => {
-        const on = sel === i;
-        return (
-          <button key={i} onClick={() => setSel(i)} aria-label={`${pr.loc}, ${pr.lean}`} style={{ position: 'absolute', left: pr.x, top: pr.y, transform: 'translate(-50%, -100%)', border: 'none', background: 'none', cursor: 'pointer', padding: 0, zIndex: on ? 3 : 2, opacity: on ? 1 : 0.78, transition: 'opacity 0.2s ease' }}>
-            <svg width="24" height="29" viewBox="0 0 60 72" style={{ display: 'block', filter: on ? 'drop-shadow(0 3px 5px rgba(20,24,32,0.3))' : 'drop-shadow(0 2px 3px rgba(20,24,32,0.2))' }}>
-              <g filter="url(#wobble-calm)">
-                <path d="M30 5 C16 5 6 15 6 29 C6 45 30 67 30 67 C30 67 54 45 54 29 C54 15 44 5 30 5 Z" fill={precinctColor(pr.dem)} stroke="#fff" strokeWidth="3.5" strokeLinejoin="round" />
-                <circle cx="30" cy="28" r="8" fill="#fff" />
+                  }
+                }}
+              >
+                {precinct.shapes.map((shape, shapeIndex) => (
+                  <polygon key={`${precinct.id}-${shapeIndex}`} points={shape.map((point) => point.join(',')).join(' ')} />
+                ))}
               </g>
-            </svg>
-          </button>
-        );
-      })}
-      {/* bottom-sheet profile card — slides open to reveal the demographics */}
-      {labVariant ? (
-        <div className="precinct-lab-card" style={{ transform: open ? 'translateY(0)' : 'translateY(40%)' }}>
-          <div className="precinct-lab-card-handle" />
-          <div className="precinct-lab-card-place">{p.loc} ({p.id})</div>
-          <div className="precinct-lab-card-lean" style={{ color: appLeanColor(p.dem / 100) }}>{p.lean}</div>
-          <div className="precinct-lab-card-label" style={{ color: appLeanColor(p.dem / 100) }}>{appLeanLabel(p.dem / 100)} in 2024</div>
-          <div className="precinct-lab-card-bar">
-            <div style={{ width: `${p.dem}%`, background: APP_DEM }} />
-            <div style={{ flex: 1, background: APP_REP }} />
-          </div>
-          <div className="precinct-lab-card-shares">
-            <span style={{ color: APP_DEM }}>{Math.round(p.dem)}% Dem</span>
-            <span style={{ color: APP_REP }}>{Math.round(100 - p.dem)}% Rep</span>
-          </div>
+            );
+          })}
+        </svg>
+      </div>
+      <div className="precinct-lab-card">
+        <div className="precinct-lab-card-handle" />
+        <div className="precinct-lab-card-place">{p.loc} ({p.id})</div>
+        <div className="precinct-lab-card-lean" style={{ color: appLeanColor(p.dem / 100) }}>{p.lean}</div>
+        <div className="precinct-lab-card-label" style={{ color: appLeanColor(p.dem / 100) }}>{appLeanLabel(p.dem / 100)} in 2024</div>
+        <div className="precinct-lab-card-bar">
+          <div style={{ width: `${p.dem}%`, background: APP_DEM }} />
+          <div style={{ flex: 1, background: APP_REP }} />
         </div>
-      ) : (
-      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, background: '#fff', borderRadius: '16px 16px 0 0', boxShadow: '0 -6px 20px rgba(20,24,32,0.12)', padding: '9px 15px 14px', transform: open ? 'translateY(0)' : 'translateY(40%)', transition: 'transform 0.5s cubic-bezier(.22,.61,.36,1)' }}>
-        <div style={{ width: 32, height: 4, borderRadius: 2, background: '#dcdfd9', margin: '0 auto 9px' }} />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 10 }}>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: 'var(--heading-font)', fontSize: 14, fontWeight: 600, color: '#2d2d2d', lineHeight: 1.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
-            <div style={{ fontSize: 10.5, color: '#666d69', marginTop: 2 }}>{p.loc}</div>
-          </div>
-          <span style={{ fontFamily: 'var(--heading-font)', fontSize: 28, fontWeight: 600, color: c, lineHeight: 1, transition: 'color 0.25s ease', flexShrink: 0 }}>{p.lean}</span>
-        </div>
-        <div style={{ display: 'flex', height: 9, borderRadius: 6, overflow: 'hidden', marginTop: 9 }}>
-          <div style={{ width: `${p.dem}%`, background: '#2166E6', transition: 'width 0.3s ease' }} />
-          <div style={{ flex: 1, background: '#D92929' }} />
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginTop: 10, fontSize: 10, color: '#5b616b' }}>
-          <span><b style={{ color: '#2d2d2d', fontWeight: 600 }}>{p.income}</b> income</span>
-          <span><b style={{ color: '#2d2d2d', fontWeight: 600 }}>{p.turnout}</b> turnout</span>
+        <div className="precinct-lab-card-shares">
+          <span style={{ color: APP_DEM }}>{Math.round(p.dem)}% Dem</span>
+          <span style={{ color: APP_REP }}>{Math.round(100 - p.dem)}% Rep</span>
         </div>
       </div>
-      )}
     </div>
   );
 };
@@ -1416,54 +1296,23 @@ const PocketRoomMockup = () => {
   );
 };
 
-const ProjectMockup = ({ projectId, frameless = false }) => {
-  const mockupStyle = {
-    position: 'relative',
-    width: '100%',
-    maxWidth: frameless ? 'none' : '480px',
-    aspectRatio: '4/3',
-    borderRadius: frameless ? 0 : '20px',
-    background: frameless ? 'transparent' : '#fff',
-    overflow: 'hidden',
-  };
+const MOCKUPS = {
+  precinct: PrecinctMockup,
+  erewhon: ErewhonMockup,
+  'pocket-room': PocketRoomMockup,
+  'image-tagger': ImageTaggerMockupDesktop,
+  tweetfetch: TweetFetchMockupDesktop,
+  synth: SynthMockup,
+  'stockx-guess': StockXGuessMockup,
+  cybercredit: CyberCreditMockup,
+};
 
-  const contentStyle = {
-    position: 'relative',
-    zIndex: 1,
-    padding: frameless ? (projectId === 'precinct' ? 0 : 'clamp(12px, 3%, 18px)') : '24px',
-    height: '100%',
-    display: 'flex',
-    flexDirection: 'column',
-  };
-
-  const renderMockupContent = () => {
-    switch (projectId) {
-      case 'precinct':
-        return <PrecinctMockup labVariant={frameless} />;
-      case 'erewhon':
-        return <ErewhonMockup labVariant={frameless} />;
-      case 'pocket-room':
-        return <PocketRoomMockup />;
-      case 'image-tagger':
-        return <ImageTaggerMockupDesktop />;
-      case 'tweetfetch':
-        return <TweetFetchMockupDesktop labVariant={frameless} />;
-      case 'synth':
-        return <SynthMockup labVariant={frameless} />;
-      case 'stockx-guess':
-        return <StockXGuessMockup labVariant={frameless} />;
-      case 'cybercredit':
-        return <CyberCreditMockup labVariant={frameless} />;
-      default:
-        return null;
-    }
-  };
-
+const ProjectMockup = ({ projectId }) => {
+  const Mockup = MOCKUPS[projectId];
   return (
-    <div style={mockupStyle} data-mockup-frame={frameless ? 'none' : 'wobbly'}>
-      {!frameless && <WobblyFrameBorder radius={18} stroke="#8e918c" />}
-      <div style={contentStyle}>
-        {renderMockupContent()}
+    <div style={{ position: 'relative', width: '100%', aspectRatio: '4/3', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', zIndex: 1, padding: projectId === 'precinct' ? 0 : 'clamp(12px, 3%, 18px)', height: '100%', display: 'flex', flexDirection: 'column' }}>
+        <Mockup />
       </div>
     </div>
   );

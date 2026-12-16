@@ -1,10 +1,9 @@
 import { useParams, Link } from 'react-router';
 import posts from './posts/index.js';
 import usePageTitle from './usePageTitle.js';
-import BlogNav from './BlogNav.jsx';
 import { formatDate } from './Blog.jsx';
 import { useLabAccent } from './lab/accentTheme.js';
-import { CustomCursor } from './lab/SiteChrome.jsx';
+import { CustomCursor, SiteNav } from './lab/SiteChrome.jsx';
 import './blog.css';
 
 export default function BlogPost() {
@@ -22,7 +21,7 @@ export default function BlogPost() {
     return (
       <div className="lab-page blog-page">
         <CustomCursor />
-        <BlogNav />
+        <SiteNav />
         <main className="blog-missing">
           <h1>Post not found</h1>
           <Link to="/blog">Back to writing</Link>
@@ -39,7 +38,7 @@ export default function BlogPost() {
   return (
     <div className="lab-page blog-page">
       <CustomCursor />
-      <BlogNav />
+      <SiteNav />
       <main className="blog-article-shell">
 
         {/* Post */}

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
 
 export const portfolioNavLinks = [
   { label: 'Projects', href: '/#projects' },
@@ -14,14 +13,14 @@ export const portfolioNavLinks = [
 const CURSOR_FOLLOW = 0.35;
 
 export const CustomCursor = () => {
-  const reducedMotion = useReducedMotion();
   const cursorRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [overAction, setOverAction] = useState(false);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    if (!finePointer.matches || reducedMotion) return undefined;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!finePointer.matches || reducedMotion.matches) return undefined;
 
     let targetX = 0;
     let targetY = 0;
@@ -72,7 +71,7 @@ export const CustomCursor = () => {
       document.removeEventListener('pointerover', handleTarget);
       document.documentElement.removeEventListener('mouseleave', handleLeave);
     };
-  }, [reducedMotion]);
+  }, []);
 
   return (
     <div

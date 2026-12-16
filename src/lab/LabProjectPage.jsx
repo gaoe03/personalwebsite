@@ -78,7 +78,7 @@ export default function LabProjectPage() {
 
         <section id="project-demo" className="lab-project-detail-demo">
           <div className="lab-project-detail-demo-label"><span>Interactive sketch</span></div>
-          <div className="lab-project-detail-stage"><ProjectMockup projectId={project.id} frameless /></div>
+          <div className="lab-project-detail-stage"><ProjectMockup projectId={project.id} /></div>
         </section>
 
         <section id="project-details" className="lab-project-notes">

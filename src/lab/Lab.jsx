@@ -176,7 +176,7 @@ const LabProjects = () => {
           {projects.map((project) => (
             <article id={`lab-project-${project.id}`} className="lab-project-card" key={project.id}>
               <div className="lab-project-preview">
-                <ProjectMockup projectId={project.id} frameless />
+                <ProjectMockup projectId={project.id} />
               </div>
               <div className="lab-project-card-copy">
                 <div className="lab-project-card-heading">

@@ -197,7 +197,6 @@
   stroke: var(--lab-accent);
   stroke-width: 4;
 }
-.post-content blockquote { margin: 0 0 1.4em; padding-left: 14px; border-left: 2px solid var(--lab-rule); color: var(--lab-muted); }
 .post-content .intro-image { float: right; width: 180px; margin: 4px 0 12px 24px; padding: 8px 8px 6px; border: 1px solid var(--lab-rule); border-radius: 8px; background: #fff; }
 .post-content .intro-image img { display: block; width: 100%; border-radius: 4px; }
 .post-content .intro-image figcaption,

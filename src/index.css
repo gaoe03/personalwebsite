@@ -5,15 +5,6 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.ew-pick {
-  background: #f5f5f3;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
-}
-
-.ew-pick:hover {
-  background: #ecebe9;
-}
-
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -35,23 +26,6 @@ input[type="number"] {
   stroke-width: 1.7;
 }
 
-/* Self-hosted Libre Baskerville (latin), replaces the Google Fonts request.
-   Normal weights only; italic keeps synthesizing from 400 as it did before. */
-@font-face {
-  font-family: 'Libre Baskerville';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/libre-baskerville-400.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Libre Baskerville';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('/fonts/libre-baskerville-700.woff2') format('woff2');
-}
-
 /* Libre Franklin (latin, variable 400 to 900) for the Precinctly sketch card only.
    The browser fetches it only where a rule uses the family. */
 @font-face {
@@ -61,10 +35,6 @@ input[type="number"] {
   font-display: swap;
   src: url('/fonts/libre-franklin-latin.woff2') format('woff2');
 }
-
-/* Horizontal pill rows that stay one line tall (no wrap) without a visible scrollbar */
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
 
 .resume-stop-group {
   display: flex;
