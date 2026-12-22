@@ -6,6 +6,7 @@ import posts from '../posts/index.js';
 import usePageTitle from '../usePageTitle.js';
 import { useLabAccent } from './accentTheme.js';
 import { projectDetails } from './projectDetails.js';
+import { noteDemos } from './projectDemos.jsx';
 import OverlayDialog from './OverlayDialog.jsx';
 import { CustomCursor, SiteNav } from './SiteChrome.jsx';
 import './lab.css';
@@ -99,6 +100,7 @@ export const ProjectLinks = ({ project, showNotes = false, onOpenNotes }) => (
 
 const ProjectNotesDialog = ({ project, onClose, returnFocus }) => {
   const detail = projectDetails[project.id];
+  const NoteDemo = noteDemos[project.id];
   const facts = detail.meta
     .map(([label, value]) => [label, typeof value === 'string' ? value : value.text, typeof value === 'object' && value.missing])
     .filter(([, , isMissing]) => !isMissing)
@@ -121,6 +123,7 @@ const ProjectNotesDialog = ({ project, onClose, returnFocus }) => {
         </header>
 
         <div className="lab-notes-scroll">
+          {NoteDemo && <div className="lab-notes-demo"><NoteDemo /></div>}
           <div className="lab-notes-intro">
             <p>{project.desc}</p>
             <dl>

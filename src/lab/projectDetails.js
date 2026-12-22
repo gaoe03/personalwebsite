@@ -177,6 +177,7 @@ export const projectDetails = {
       { title: 'Saving the archive', text: 'Twitter made likes private and put the API behind a paywall, so I downloaded my liked posts before losing access. That left me 10,000 saved art references with no usernames or context to search by.' },
       { title: 'One entry per character', text: 'Every tag comes from a fixed list, and each character in a picture gets its own entry. A search for "black cat" finds one character that is both instead of a black dog next to a white cat.' },
       { title: 'Coming back to old likes', text: 'A Mac app browses the archive by artist, month and tag, and its Sync button pulls in new likes and tags them.' },
+      { title: 'Finding travel clips', text: 'I film 10-second clips of everything when I travel, so I built the same kind of search for those. I type what I remember, and the right clip was in the top 5 for 75% of 635 clips with a written description. It runs on my Mac.' },
     ],
   },
   tweetfetch: {
@@ -209,9 +210,9 @@ export const projectDetails = {
       ['Tools', 'JavaScript, HTML, CSS'],
     ],
     highlights: [
-      { title: 'The game', text: 'You get three sneakers and guess the market price of each one, committing to a number before you see the answer.' },
+      { title: 'The game', text: 'You get 10 sneakers and guess the market price of each one, committing to a number before you see the answer.' },
       { title: 'The data', text: 'Titles, images, and average sale prices parsed from an unofficial StockX source, with missing images and strange prices cleaned up so rounds feel fair.' },
-      { title: 'Scoring', text: 'Points scale with how close each guess lands to the average selling price, totaled over three rounds.' },
+      { title: 'Scoring', text: 'Points scale with how close each guess lands to the average selling price, totaled over 10 rounds.' },
     ],
   },
   cybercredit: {

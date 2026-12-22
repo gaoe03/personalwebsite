@@ -9,18 +9,10 @@
   --portfolio-accent-strong: color-mix(in srgb, var(--lab-accent) 80%, var(--lab-ink));
   --project-demo-accent: var(--lab-accent);
   --project-demo-accent-strong: color-mix(in srgb, var(--lab-accent) 76%, var(--lab-ink));
-  --project-demo-accent-on-dark: color-mix(in srgb, var(--lab-accent) 55%, white);
   --project-demo-accent-soft: color-mix(in srgb, var(--lab-accent) 16%, #f3f5f4);
-  --project-demo-accent-wash: color-mix(in srgb, var(--lab-accent) 8%, #f7f8f7);
   --project-demo-control: color-mix(in srgb, var(--lab-accent) 80%, #1f2d38);
   --project-demo-control-text: #f7fbff;
   --project-demo-surface: #eef1ef;
-  --project-demo-pastel-one: color-mix(in srgb, var(--lab-accent) 24%, #f2d9d2);
-  --project-demo-pastel-two: color-mix(in srgb, var(--lab-accent) 23%, #d9e8e6);
-  --project-demo-pastel-three: color-mix(in srgb, var(--lab-accent) 22%, #e4deeb);
-  --project-demo-dark-toolbar: #485158;
-  --project-demo-dark: #343c42;
-  --project-demo-dark-soft: #3d464d;
   --heading-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   display: flex;
   flex-direction: column;
@@ -411,6 +403,13 @@
 #lab-project-erewhon .lab-project-preview,
 .lab-project-page-erewhon .lab-project-detail-stage {
   border-radius: 14px;
+}
+
+/* CyberCredit keeps the green of the original project instead of the site's blue. */
+#lab-project-cybercredit {
+  --project-demo-accent: #4a7c59;
+  --project-demo-accent-soft: #dce7df;
+  --project-demo-control: #4a7c59;
 }
 
 .ew-ingredient-demo {

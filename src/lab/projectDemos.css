@@ -1,0 +1,167 @@
+/* The project demos in projectDemos.jsx. tg- is Image Tagger and its clip search, pk- is Pocket Room,
+   tf25- is TweetFetch in 2025, sy22- Synth, and sx22- StockX Guess in 2022. */
+
+/* The browser fetches these fonts only where a rule uses the family. */
+@font-face { font-family: Quicksand; font-weight: 500; font-display: swap; src: url('/fonts/quicksand-500-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans'; font-weight: 400 700; font-display: swap; src: url('/fonts/noto-sans-latin.woff2') format('woff2'); }
+
+/* ---------- Image Tagger ---------- */
+/* Built like the Precinctly card: pictures to the edges, a sheet over them, one large word */
+.tg, .tg-sheet button { font-family: 'Libre Franklin', sans-serif !important; }
+.tg { position: relative; display: flex; flex-direction: column; height: 100%; background: #fff; }
+.tg-pictures { display: grid; flex: 1; gap: 3px; min-height: 0; margin-bottom: -18px; }
+.tg-pictures.is-2 { grid-template-columns: 1fr 1fr; }
+.tg-pictures.is-3, .tg-pictures.is-4 { grid-template: 1fr 1fr / 1.65fr 1fr; }
+.tg-pictures.is-4 { grid-template-columns: 1.65fr .8fr .8fr; }
+.tg-pictures.is-3 > :first-child, .tg-pictures.is-4 > :first-child { grid-row: span 2; }
+.tg-pictures.is-4 > :nth-child(2) { grid-column: 2 / 4; }
+.tg-pictures button { position: relative; min-width: 0; min-height: 0; overflow: hidden; padding: 0; border: 0; background: #dfe3e6; }
+.tg-pictures img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.tg-pictures button:focus-visible { outline: 3px solid var(--lab-accent); outline-offset: -3px; }
+.tg-sheet { position: relative; z-index: 1; padding: 13px 20px 12px; border-radius: 20px 20px 0 0; background: #fff; box-shadow: 0 -6px 20px rgba(20, 24, 32, .14); text-align: left; }
+.tg-pictures.is-6 { grid-template: 1fr 1fr 1fr / 2fr 1fr 1fr; }
+.tg-pictures.is-6 > :first-child { grid-row: span 3; }
+.tg-pictures.is-6 > :last-child { grid-column: 2 / 4; }
+.tg-sheet strong { display: block; overflow: hidden; height: 48px; color: #f2651c; font-size: 44px; font-weight: 800; letter-spacing: -.05em; line-height: 46px; white-space: nowrap; }
+.tg-sheet strong.is-long { font-size: 34px; }
+.tg-sheet div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 5px; }
+.tg-sheet button { min-height: 34px; padding: 0; border: 0; border-bottom: 2.5px solid transparent; background: none; color: #5f6873; font: inherit; font-size: 15px; font-weight: 600; }
+.tg-sheet button:hover { color: #202322; }
+.tg-sheet button[aria-pressed='true'] { border-bottom-color: var(--tag, #f2651c); color: #202322; }
+.tg-sheet button:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .tg-sheet { padding: 9px 14px 6px; border-radius: 16px 16px 0 0; }
+  .tg-sheet strong { height: 36px; font-size: 34px; line-height: 35px; }
+  .tg-sheet button { font-size: 14px; }
+  .lab-project-card:has(.tg) .lab-project-preview { height: auto; aspect-ratio: 1.22; }
+}
+
+/* ---------- Pocket Room ---------- */
+.pk { display: flex; flex-direction: column; height: 100%; background: #0e0f11; }
+.pk-view { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.pk-view > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.pk-view .pk-before { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.pk-line { position: absolute; top: 0; bottom: 0; left: var(--split); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 8px rgba(0, 0, 0, .3); }
+.pk-line i { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); transform: translate(-50%, -50%); }
+.pk-line i::before, .pk-line i::after { position: absolute; top: 13px; width: 8px; height: 8px; border: solid #202322; border-width: 2.5px 0 0 2.5px; content: ''; }
+.pk-line i::before { left: 9px; transform: rotate(-45deg); }
+.pk-line i::after { right: 9px; transform: rotate(135deg); }
+.pk-view strong { position: absolute; bottom: 12px; color: #fff; font-size: 34px; font-weight: 800; letter-spacing: -.045em; line-height: 1; text-shadow: 0 1px 12px rgba(0, 0, 0, .55); }
+.pk-view strong:first-of-type { left: 18px; }
+.pk-view strong:last-of-type { right: 18px; }
+.pk-view strong.is-out { opacity: 0; }
+.pk-view input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.pk-view:has(input:focus-visible) { outline: 3px solid var(--lab-accent); outline-offset: -3px; }
+.pk-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding-top: 3px; }
+.pk-strip button { position: relative; aspect-ratio: 16 / 9; padding: 0; border: 0; background: none; }
+.pk-strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pk-strip button:hover img { filter: brightness(1.08); }
+.pk-strip button[aria-pressed='true']::after { position: absolute; inset: 0; border: 3px solid #fff; content: ''; }
+.pk-strip button:focus-visible { outline: 3px solid var(--lab-accent); outline-offset: -3px; }
+@media (max-width: 520px) {
+  .pk-view strong { bottom: 10px; font-size: 26px; }
+  .lab-project-card:has(.pk) .lab-project-preview { height: auto; aspect-ratio: 1.22; }
+}
+
+/* ---------- The older projects ---------- */
+:is(.tf25, .sy22, .sx22) { width: 100%; height: 100%; }
+:is(.tf25, .sy22, .sx22) p { margin: 0; }
+
+.tf25 { display: flex; flex-direction: column; padding: 12px 18px 14px; background: #1a1a1e; color: #dfe0e2; font-family: 'Noto Sans', sans-serif; font-size: 15px; text-align: left; }
+.tf25-asked { display: flex; align-items: center; gap: 6px; padding-left: 26px; color: #aaaab1; font-size: 13px; }
+.tf25-asked img { width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.tf25-asked b { color: #dfe0e2; font-weight: 500; }
+.tf25-asked span { color: #a9bbff; }
+.tf25-message { display: grid; flex: 1; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; min-height: 0; margin-top: 5px; }
+.tf25-message > i { display: grid; width: 40px; height: 40px; border-radius: 50%; background: #1d9bf0; color: #fff; font-size: 15px; font-style: normal; font-weight: 700; place-items: center; }
+.tf25-message > div { display: flex; flex-direction: column; min-height: 0; }
+.tf25-name { color: #fff; font-weight: 600; line-height: 20px; }
+.tf25-name small { margin-left: 4px; padding: 1px 5px 2px; border-radius: 4px; background: #5865f2; font-size: 10.5px; font-weight: 600; vertical-align: 1px; }
+.tf25-embed { display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; margin-top: 5px; padding: 9px 14px 8px; border: 1px solid #333338; border-left: 4px solid #3498db; /* stripe-ok: the color bar Discord draws on a bot's embed, discord.Color.blue() in bot.py */ border-radius: 4px; background: #242429; }
+.tf25-piece { flex: 1; min-height: 0; border-radius: 4px; }
+.tf25-foot { color: #aaaab1; font-size: 12px; }
+.tf25-buttons { display: flex; gap: 8px; margin-top: 8px; }
+.tf25-buttons button { min-width: 58px; min-height: 34px; border: 0; border-radius: 8px; background: #3b3b41; color: #fff; font: 600 15px 'Noto Sans', sans-serif; }
+.tf25-buttons button:hover { background: #4a4a51; }
+.tf25-buttons .is-blue { background: #5865f2; }
+.tf25-buttons .is-blue:hover { background: #4752c4; }
+
+.sy22 { display: flex; flex-direction: column; padding: 13px 16px 14px; background: #36393f; color: #dcddde; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 21px; text-align: left; }
+.sy22-message { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 15px; }
+.sy22-message.is-bot { flex: 1; min-height: 0; margin-top: 11px; }
+.sy22-message img, .sy22-message i { display: grid; width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+.sy22-message i { background: #3ba55c; color: #fff; font-size: 19px; font-style: normal; font-weight: 500; place-items: center; }
+.sy22 b { color: #fff; font-weight: 500; }
+.sy22 time { margin-left: 4px; color: #a3a6aa; font-size: 12px; }
+.sy22 small { padding: 1px 4px; border-radius: 3px; background: #5865f2; color: #fff; font-size: 10px; font-weight: 500; vertical-align: 1px; }
+.sy22 pre { margin: 5px 0 0; padding: 8px 10px; border: 1px solid #202225; border-radius: 4px; background: #2f3136; color: #b9bbbe; font: 14px/18.5px Consolas, 'Andale Mono', Menlo, monospace; white-space: pre-wrap; }
+.sy22-box { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-top: 10px; padding: 0 5px 0 16px; border-radius: 8px; background: #40444b; }
+.sy22-box button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 3px; background: #5865f2; color: #fff; font: 500 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.sy22-box button:hover { background: #4752c4; }
+
+.sx22 { display: flex; flex-direction: column; padding: 18px 20px 14px; background: #fff; color: #565b58; font: 500 15px/1.35 Quicksand, sans-serif; text-align: center; }
+.sx22-mid { display: grid; flex: 1; min-height: 0; place-items: center; }
+.sx22-tile { min-width: 184px; padding: 24px 26px 16px; border-radius: 10px; color: #444; }
+.sx22-tile i { display: block; width: 104px; height: 56px; margin: 0 auto 14px; border-radius: 5px; }
+.sx22-end { color: #256241; font-size: 40px; }
+.sx22-row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 7px 0 16px; border-radius: 10px; background: #f3f4f4; }
+.sx22-row.is-over { justify-content: center; background: none; }
+.sx22-row label { display: flex; flex: 1; align-items: center; gap: 5px; }
+.sx22-row b { color: #256241; font-weight: 500; }
+.sx22 input { width: 100%; min-height: 40px; padding: 0; border: 0; outline: 0; background: transparent; color: #222; font: 500 16px Quicksand, sans-serif; appearance: textfield; }
+.sx22 input::placeholder { color: #777; }
+.sx22 input::-webkit-outer-spin-button, .sx22 input::-webkit-inner-spin-button { margin: 0; appearance: none; }
+.sx22-row:has(input:focus-visible) { outline: 2px solid #3e9754; }
+.sx22 button { min-width: 78px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 7px; background: #347f47; color: #fff; font: 500 14px Quicksand, sans-serif; }
+.sx22 button:hover { background: #256241; }
+.sx22 button:disabled { background: #d3d6d6; color: #555; }
+.sx22-score { padding-top: 9px; font-size: 13px; }
+
+:is(.tf25, .sy22) button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sx22 button:focus-visible { outline: 3px solid #202322; outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .tf25 { padding: 9px 11px 11px; font-size: 13.5px; }
+  .tf25-asked { padding-left: 4px; }
+  .tf25-message { grid-template-columns: 32px minmax(0, 1fr); gap: 9px; }
+  .tf25-message > i { width: 32px; height: 32px; font-size: 12px; }
+  .tf25-embed { padding: 7px 9px; }
+  .tf25-buttons { gap: 6px; }
+  .tf25-buttons button { min-width: 0; min-height: 40px; flex: 1; }
+  .sy22 { padding: 10px 10px 11px; font-size: 14.5px; line-height: 19px; }
+  .sy22-message { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+  .sy22-message img, .sy22-message i { width: 32px; height: 32px; font-size: 15px; }
+  .sy22 pre { padding: 6px 8px; font-size: 11.5px; line-height: 15.5px; }
+  .sx22 { padding: 13px 13px 10px; font-size: 14px; }
+  .sx22-tile { padding: 16px 20px 11px; }
+  .sx22-tile i { width: 88px; height: 46px; margin-bottom: 9px; }
+  .sx22 button { min-height: 40px; }
+  .lab-project-card:has(.tf25, .sy22, .sx22) .lab-project-preview { height: auto; aspect-ratio: 1.12; }
+}
+
+/* ---------- Project notes with a demo ---------- */
+/* Shown only where the demo fits on the left with all the notes on the right */
+.lab-notes-demo { overflow: hidden; border: 1px solid #aeb5af; border-radius: 8px; }
+@media (max-width: 999px) { .lab-notes-demo { display: none; } }
+@media (min-width: 1000px) {
+  .lab-page .lab-notes-dialog:has(.lab-notes-demo), .lab-notes-dialog:has(.lab-notes-demo) { width: min(100% - 48px, 1120px); }
+  .lab-notes-scroll:has(.lab-notes-demo) { display: grid; grid-template: 'demo notes' auto 'intro notes' 1fr / minmax(0, 1.18fr) minmax(0, 1fr); gap: 24px 44px; }
+  .lab-notes-scroll .lab-notes-demo { grid-area: demo; height: 348px; }
+  .lab-notes-scroll:has(.lab-notes-demo) .lab-notes-intro { grid-area: intro; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .lab-notes-scroll:has(.lab-notes-demo) .lab-notes-intro > p { font-size: 1.2rem; line-height: 1.42; }
+  .lab-notes-scroll:has(.lab-notes-demo) .lab-notes-intro dl { gap: 9px; }
+  .lab-notes-scroll:has(.lab-notes-demo) .lab-notes-sections { grid-area: notes; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 26px; margin: 0; }
+  .lab-notes-scroll:has(.lab-notes-demo) .lab-notes-sections h3 { font-size: 1.2rem; }
+  .lab-notes-scroll:has(.lab-notes-demo) .lab-notes-sections p { color: #414744; font-size: 15px; line-height: 1.55; }
+}
+.lab-notes-demo .tg-sheet div { flex-wrap: nowrap; }
+.lab-notes-demo .tg-sheet button { font-size: 13px; white-space: nowrap; }
+
+/* The other notes, at the same reading size */
+@media (min-width: 1000px) {
+  .lab-notes-dialog:not(:has(.lab-notes-demo)) { width: min(100% - 48px, 1000px); }
+  .lab-notes-dialog:not(:has(.lab-notes-demo)) .lab-notes-sections h3 { font-size: 1.2rem; }
+  .lab-notes-dialog:not(:has(.lab-notes-demo)) .lab-notes-sections p { color: #414744; font-size: 15px; }
+}
+.lab-notes-dialog .lab-notes-intro dt { font-size: 12px; }
+.lab-notes-dialog .lab-notes-intro dd { font-size: 14px; }
