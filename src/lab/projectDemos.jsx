@@ -10,6 +10,7 @@ const CLIPS = [
   { id: 'coast', name: 'A beach and a city past autumn trees' },
   { id: 'church', name: 'The aisle of a church' },
 ];
+// The small copy fills the strip, and stands under a full picture while that one loads.
 const frame = (clip, when) => `/projects/pocket-room/${clip.id}-${when}.jpg`;
 
 const PocketRoomDemo = () => {
@@ -18,9 +19,9 @@ const PocketRoomDemo = () => {
 
   return (
     <div className="pk">
-      <div key={clip.id} className="pk-view" style={{ '--split': `${split}%` }}>
-        <img src={frame(clip, 'after')} alt={clip.name} />
-        <img className="pk-before" src={frame(clip, 'before')} alt="" />
+      <div key={clip.id} className="pk-view" style={{ '--split': `${split}%`, backgroundImage: `url(${frame(clip, 'small')})` }}>
+        <img src={frame(clip, 'after')} alt={clip.name} loading="lazy" />
+        <img className="pk-before" src={frame(clip, 'before')} alt="" loading="lazy" />
         <span className="pk-line" aria-hidden="true"><i /></span>
         <strong className={split < 24 ? 'is-out' : undefined}>Before</strong>
         <strong className={split > 78 ? 'is-out' : undefined}>After</strong>
@@ -28,8 +29,15 @@ const PocketRoomDemo = () => {
       </div>
       <div className="pk-strip" role="group" aria-label="Clips">
         {CLIPS.map((item) => (
-          <button key={item.id} type="button" aria-pressed={item === clip} aria-label={item.name} onClick={() => { setClip(item); setSplit(50); }}>
-            <img src={frame(item, 'after')} alt="" />
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={item === clip}
+            aria-label={item.name}
+            onPointerEnter={() => ['after', 'before'].forEach((when) => { new Image().src = frame(item, when); })}
+            onClick={() => { setClip(item); setSplit(50); }}
+          >
+            <img src={frame(item, 'small')} alt="" loading="lazy" />
           </button>
         ))}
       </div>
@@ -77,7 +85,7 @@ const ImageTaggerDemo = () => {
       <div key={open?.id || tag} className={`tg-pictures is-${shown.length}`}>
         {shown.map((picture) => (
           <button key={picture.id} type="button" onClick={() => setOpen(open ? null : picture)} aria-label={open ? `Back to ${tag}` : `Open ${picture.name}`}>
-            <img src={`/projects/image-tagger/${picture.id}.jpg`} alt="" style={{ objectPosition: picture.at }} />
+            <img src={`/projects/image-tagger/${picture.id}.jpg`} alt="" loading="lazy" style={{ objectPosition: picture.at }} />
           </button>
         ))}
       </div>

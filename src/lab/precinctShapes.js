@@ -1,5 +1,5 @@
 // San Francisco precinct outlines exported from Precinctly's bundled SQLite geometry.
-// Coordinates are projected into the 1000 x 600 crop in public/projects/precinctly/map.png.
+// Coordinates are projected into the 1000 x 600 crop in public/projects/precinctly/map.webp.
 export const labPrecinctShapes = [
   {
     "id": "7516",

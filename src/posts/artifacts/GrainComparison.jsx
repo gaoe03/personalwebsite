@@ -47,7 +47,7 @@ const ricePath = (lengthMm, widthMm) => {
   ].join(' ');
 };
 
-const familyColor = (family) => family === 'Indica' ? '#b5905a' : '#6b8e5a';
+const familyColor = (family) => family === 'Indica' ? '#86652f' : '#4c6e3b';
 
 export default function GrainComparison() {
   const [selected, setSelected] = useState(2);
@@ -71,7 +71,7 @@ export default function GrainComparison() {
                 justifyContent: 'flex-start',
                 padding: '14px 8px 12px',
                 background: isSel ? '#eef1f4' : '#fafafa',
-                border: `1px solid ${isSel ? '#d4c39a' : '#eee'}`,
+                border: `1px solid ${isSel ? '#8fa0ae' : '#eee'}`,
                 borderRadius: '8px',
                 cursor: 'pointer',
                 fontFamily: 'inherit',
@@ -102,7 +102,7 @@ export default function GrainComparison() {
               <div style={{ fontSize: '12.5px', color: isSel ? '#222' : '#444', fontWeight: isSel ? 500 : 400, marginTop: '2px', minHeight: '2.4em', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
                 {grn.name}
               </div>
-              <div style={{ fontSize: '10px', color: familyColor(grn.family), marginTop: '3px', fontWeight: 500 }}>
+              <div style={{ fontSize: '12px', color: familyColor(grn.family), marginTop: '3px', fontWeight: 500 }}>
                 {grn.family}
               </div>
             </button>
@@ -113,7 +113,7 @@ export default function GrainComparison() {
       <div style={{ padding: '14px 16px', background: '#fafafa', borderRadius: '8px', fontSize: '13px', color: '#555', lineHeight: 1.6 }}>
         <div style={{ color: '#222', fontWeight: 500, marginBottom: '4px', fontSize: '13.5px' }}>
           {g.name}
-          <span style={{ color: '#999', fontWeight: 400, marginLeft: '8px', fontSize: '12px' }}>
+          <span style={{ color: '#6b716d', fontWeight: 400, marginLeft: '8px', fontSize: '12px' }}>
             {g.family}, {g.origin}
           </span>
         </div>

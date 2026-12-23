@@ -66,12 +66,13 @@ const SocialLinks = ({ label }) => (
 
 const HeroArtwork = () => (
   <div className="lab-hero-art" aria-hidden="true">
-    <img src="/favicon.png" alt="" draggable="false" />
+    <img src="/hero.webp" alt="" width="760" height="760" draggable="false" />
   </div>
 );
 
 export const ProjectLinks = ({ project, showNotes = false, onOpenNotes }) => (
   <div className="lab-project-links">
+    {showNotes && projectDetails[project.id].hasPage && <a href={`/projects/${project.id}`}>Read the full project</a>}
     {showNotes && (
       <button type="button" onClick={onOpenNotes} aria-haspopup="dialog" aria-controls={`lab-notes-dialog-${project.id}`}>Project notes</button>
     )}
@@ -96,6 +97,12 @@ export const ProjectLinks = ({ project, showNotes = false, onOpenNotes }) => (
       </a>
     )}
   </div>
+);
+
+export const MapCredit = () => (
+  <p className="lab-notes-credit">
+    Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
+  </p>
 );
 
 const ProjectNotesDialog = ({ project, onClose, returnFocus }) => {
@@ -146,9 +153,7 @@ const ProjectNotesDialog = ({ project, onClose, returnFocus }) => {
           </div>
 
           {project.id === 'precinct' && (
-            <p className="lab-notes-credit">
-              Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
-            </p>
+            <MapCredit />
           )}
         </div>
 
@@ -290,7 +295,7 @@ const LabTravel = () => {
         <div className="lab-travel-selection">
           <a href={currentVideo.url} target="_blank" rel="noopener noreferrer" className="lab-travel-feature">
             <span className="lab-travel-feature-media">
-              <img src={currentVideo.thumbnail} alt={`${currentLocation.title}, gao life ${currentVideo.num}`} />
+              <img key={currentVideo.id} src={currentVideo.thumbnail} alt={`${currentLocation.title}, gao life ${currentVideo.num}`} loading="lazy" />
               <span className="lab-travel-play" aria-hidden="true">
                 <Play size={24} fill="currentColor" />
               </span>
@@ -377,7 +382,7 @@ export default function Lab() {
               <div className="lab-hero-details">
                 <p>I'm an Analyst at <strong>Deloitte Digital</strong> in Costa Mesa, with degrees in Computer Science and Business Administration from <strong>UC Irvine</strong>.</p>
                 <div>
-                  <p>I also make travel videos and keep building side projects.</p>
+                  <p>I also make travel videos and build apps like <a href="/projects/precinct">Precinctly</a>, which is on the App Store.</p>
                   <SocialLinks label="Profile links" />
                 </div>
               </div>

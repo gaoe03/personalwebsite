@@ -37,6 +37,13 @@ const WobbleDefs = () => (
   </svg>
 );
 
+// Read after the first render, so the page React builds matches the prerendered one.
+const useReducedMotion = () => {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
+  return reduced;
+};
+
 export const useWobbleLoop = (rootRef) => {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -103,7 +110,7 @@ const projects = [
     id: 'stockx-guess', title: 'StockX Guess', desc: 'Browser game where you guess sneaker market prices', tech: ['JavaScript', 'HTML', 'CSS'], link: 'https://github.com/pyangmain/Sneaker-Price-Guessing-Game', type: 'Aug 2022',
     category: 'Web Game' },
   {
-    id: 'cybercredit', title: 'CyberCredit', desc: 'On-chain credit scoring for DeFi lending protocols', tech: ['JavaScript', 'TypeScript', 'Etherscan API', 'CyberConnect API'], link: 'https://github.com/gaoe03/cybercredit', type: 'Mar 2022',
+    id: 'cybercredit', title: 'CyberCredit', desc: 'On-chain credit scoring for DeFi lending protocols', tech: ['JavaScript', 'TypeScript', 'CyberConnect API'], link: 'https://github.com/gaoe03/cybercredit', type: 'Mar 2022',
     category: 'Hackathon' }
 ];
 
@@ -158,8 +165,7 @@ const selectNearestMapLocation = (event, locations, onSelectLocation) => {
 const TravelMap = ({ locations, onSelectLocation, selectedLocationId }) => {
   // East Asia map using accurate geographic SVG paths from simple-world-map
   // ViewBox cropped to show East Asia region
-  const reducedMotion = typeof window !== 'undefined'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = useReducedMotion();
 
   return (
     <div style={{ position: 'relative', width: '100%', maxWidth: '800px', margin: '0 auto', background: '#fff', borderRadius: '14px', padding: '8px' }}>
@@ -295,8 +301,7 @@ const TravelMap = ({ locations, onSelectLocation, selectedLocationId }) => {
 
 // America map component for gao life videos
 const AmericaMap = ({ locations, onSelectLocation, selectedLocationId }) => {
-  const reducedMotion = typeof window !== 'undefined'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = useReducedMotion();
 
   return (
     <div style={{ position: 'relative', width: '100%', maxWidth: '800px', margin: '0 auto', background: '#fff', borderRadius: '14px', padding: '8px' }}>
@@ -604,7 +609,7 @@ const PrecinctMockup = () => {
   return (
     <div style={{ position: 'relative', flex: 1, minHeight: 0, borderRadius: 14, overflow: 'hidden', background: '#edf0ea' }}>
       <div className="precinct-lab-map">
-        <img src="/projects/precinctly/map.png" alt="Street map of Hayes Valley and the San Francisco Civic Center" />
+        <img src="/projects/precinctly/map.webp" loading="lazy" alt="Street map of Hayes Valley and the San Francisco Civic Center" />
         <svg className="precinct-lab-boundaries" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-label="San Francisco precinct boundaries">
           {LAB_PRECINCTS.map((precinct, index) => {
             const active = index === sel;

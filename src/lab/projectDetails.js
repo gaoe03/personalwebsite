@@ -22,6 +22,8 @@ export const projectDetails = {
         body: 'The app works like a weather app for political data. It opens to a map centered on you, with a bottom sheet already showing your precinct\'s lean. Tapping any other precinct, searching a place, and checking the home screen widget all lead to the same profile: the lean, the presidential trajectory across past elections, who lives there, and income.',
         image: {
           src: '/projects/precinctly/user-flow.png',
+          size: [2502, 1410],
+          board: true,
           alt: 'User flow chart: onboarding leads to the map, and tapping, searching, or the widget all end at the precinct profile',
           caption: 'Every path ends at the same precinct profile.',
         },
@@ -37,6 +39,8 @@ export const projectDetails = {
         ],
         image: {
           src: '/projects/precinctly/design-system.png',
+          size: [2400, 2638],
+          board: true,
           alt: 'Design system board: the Libre Franklin type scale, the app icon, the five party colors with their hex values, and specs for the card header, section title, chips and buttons',
         },
       },
@@ -51,11 +55,7 @@ export const projectDetails = {
           'The fix is a two-step lookup. First, every precinct gets a plain rectangle drawn around its shape. Checking whether a point sits inside a rectangle is nearly free, so an index of those rectangles, called an R-tree, lets the database instantly discard every precinct whose rectangle does not contain you. That cuts 54,718 candidates down to a handful. Second, since rectangles overlap near borders, the app traces the real boundary of each remaining precinct to see which one actually contains your point.',
           'The expensive boundary check ends up running on a few shapes instead of 54,718, so a lookup feels instant. I started with California, New York, Texas, and Massachusetts, the places my friend and I actually spend time. Since then I have added Colorado, Oregon, and the DC area, meaning the District, Montgomery and Prince George\'s Counties in Maryland, and Northern Virginia. More states mostly means finding public data and paying for it in app size.',
         ],
-        image: {
-          src: '/projects/precinctly/lookup.png',
-          alt: 'Diagram of the precinct lookup: 54,718 bounding boxes narrow to 3 candidates, then one exact boundary test finds your precinct',
-          afterParagraph: 1,
-        },
+        figure: { id: 'precinct-lookup', afterParagraph: 1 },
       },
       {
         heading: 'Edge cases',
@@ -99,6 +99,7 @@ export const projectDetails = {
         ],
         image: {
           src: '/projects/erewhon/archive-grid.png',
+          size: [1600, 1125],
           alt: 'The archive main page, a grid of smoothie cups with collaborator, date, and menu status under each one',
           caption: 'The main archive page on the live site.',
         },
@@ -111,6 +112,7 @@ export const projectDetails = {
         ],
         image: {
           src: '/projects/erewhon/record-strawberry-glaze.png',
+          size: [1600, 1250],
           alt: 'Archive record for the Strawberry Glaze Skin Smoothie, with ingredients and source links',
           caption: 'A finished record with its source links at the bottom of the sheet.',
         },
@@ -118,11 +120,12 @@ export const projectDetails = {
       {
         heading: 'The ingredients page',
         body: [
-          'The archive is a chronological catalog with filters for celebrity collabs, brand collabs, and house drinks, and each smoothie opens into its own sheet. Erewhon publishes full ingredient lists and markets these as health drinks, so I added an ingredients page that indexes every one and counts how often it appears. Banana leads at about 70 smoothies.',
+          'The archive is a chronological catalog with filters for celebrity collabs, brand collabs, and house drinks, and each smoothie opens into its own sheet. Erewhon publishes full ingredient lists and markets these as health drinks, so I added an ingredients page that indexes every one and counts how often it appears. Banana leads at more than 70 smoothies.',
           'The visual style took the most iteration. Every ingredient is a flat-color SVG icon with an ink outline. I generated the icons with Claude and reworked the ones that missed. On top of that, the whole page runs a constant wobble where the linework redraws a few times a second, inspired by skribbl.io, a game I grew up playing. The wobble is what makes everything look hand drawn. There are over 170 icons covering more than 200 ingredients, since close variants of an ingredient share an icon.',
         ],
         image: {
           src: '/projects/erewhon/ingredient-cabinet.png',
+          size: [1600, 1125],
           alt: 'The ingredient browser, a grid of small wobbly icons with counts of how many smoothies use each one',
           caption: 'The ingredients page on the live site.',
         },
@@ -149,6 +152,7 @@ export const projectDetails = {
         ],
         image: {
           src: '/projects/erewhon/menu-refresh-pr.png',
+          size: [1600, 1500],
           alt: 'GitHub pull request titled Menu refresh from the tonic bar, opened by the automated workflow',
           caption: 'The automated pull request that added Tree-Ripe Mango Protein Trifle and proposed granola as a new ingredient in the archive.',
         },
@@ -177,7 +181,7 @@ export const projectDetails = {
       { title: 'Saving the archive', text: 'Twitter made likes private and put the API behind a paywall, so I downloaded my liked posts before losing access. That left me 10,000 saved art references with no usernames or context to search by.' },
       { title: 'One entry per character', text: 'Every tag comes from a fixed list, and each character in a picture gets its own entry. A search for "black cat" finds one character that is both instead of a black dog next to a white cat.' },
       { title: 'Coming back to old likes', text: 'A Mac app browses the archive by artist, month and tag, and its Sync button pulls in new likes and tags them.' },
-      { title: 'Finding travel clips', text: 'I film 10-second clips of everything when I travel, so I built the same kind of search for those. I type what I remember, and the right clip was in the top 5 for 75% of 635 clips with a written description. It runs on my Mac.' },
+      { title: 'Finding travel clips', text: 'I film 10-second clips of everything when I travel, so I built the same kind of search for those. I type what I remember, and the exact clip was in the top 5 for 69% of 635 clips with a written description. It runs on my Mac.' },
     ],
   },
   tweetfetch: {
@@ -187,7 +191,7 @@ export const projectDetails = {
       ['Tools', 'Python, Discord.py, AsyncIO'],
     ],
     highlights: [
-      { title: 'Parsing the export', text: 'A Twitter data export is one giant JSON file. TweetFetch turns it into a Discord bot I can search by username, date, keyword, or media type.' },
+      { title: 'Parsing the export', text: 'A Twitter data export is one giant JSON file. TweetFetch turns it into a Discord bot I can search by username, date, or media type.' },
       { title: 'More ways to browse', text: 'A slideshow, collection stats, and a guessing game with timed hints, added after the bot had been running for a while and I wanted more ways to look through the collection.' },
       { title: 'Keeping commands responsive', text: 'Async Python keeps large archives from blocking other commands, so the bot stays quick in a normal channel.' },
     ],
@@ -200,7 +204,7 @@ export const projectDetails = {
     ],
     highlights: [
       { title: 'Why I built it', text: 'I used TextSynth in a CS class and put it in Discord so my friends could try prompts without touching the API.' },
-      { title: 'Comparing models', text: 'The same prompt could go to GPT-3, CodeGen, or FairseqGPT, which made the differences between models easy to see side by side.' },
+      { title: 'Comparing models', text: 'The same prompt could go to GPT-NeoX, CodeGen, or FairseqGPT, which made the differences between models easy to see side by side.' },
       { title: 'Tracking real use', text: 'Commands showed remaining credits and server latency, and the bot logged generation counts so I could see how the API behaved in real use.' },
     ],
   },
@@ -218,13 +222,13 @@ export const projectDetails = {
   cybercredit: {
     meta: [
       ['Timeline', '24 hours'],
-      ['Team', 'Team of three'],
-      ['Tools', 'JavaScript, TypeScript, Etherscan API, CyberConnect API'],
+      ['Team', 'Blockchain at UCI'],
+      ['Tools', 'JavaScript, TypeScript, CyberConnect API'],
     ],
     highlights: [
-      { title: 'A 24-hour build', text: 'Built in 24 hours at the Blockchain@Columbia hackathon with a team of three.' },
-      { title: 'Wallet-based scoring', text: 'Estimate lending risk from public wallet activity instead of a credit bureau, scoring transaction frequency, token diversity, protocol use, and account age.' },
-      { title: 'Making the score legible', text: 'The front end turned Etherscan and CyberConnect data into a wallet profile and credit score that was easy for judges to follow.' },
+      { title: 'A 24-hour build', text: 'Built in 24 hours at the Blockchain@Columbia hackathon with a team from Blockchain at UCI.' },
+      { title: 'Wallet-based scoring', text: 'We designed a score out of 100. A wallet gets up to 50 points for its transactions and age, 40 for the ETH it holds, and 10 for its CyberConnect followers.' },
+      { title: 'Making the score legible', text: 'You connect a wallet, and the page reads its CyberConnect followers and shows a score.' },
     ],
   },
 };

@@ -158,7 +158,7 @@ export default function FlavorMatrix() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ color: '#222', fontWeight: 500, fontSize: '14px' }}>
                 {varieties[active].name}
-                <span style={{ color: '#999', fontWeight: 400, marginLeft: '8px', fontSize: '12.5px' }}>
+                <span style={{ color: '#6b716d', fontWeight: 400, marginLeft: '8px', fontSize: '12.5px' }}>
                   {varieties[active].origin}
                 </span>
               </div>
@@ -187,7 +187,7 @@ export default function FlavorMatrix() {
             ))}
           </div>
         ) : (
-          <span style={{ color: '#aaa' }}>Select a dot to see the variety.</span>
+          <span style={{ color: '#6b716d' }}>Select a dot to see the variety.</span>
         )}
       </div>
 
@@ -240,7 +240,7 @@ export default function FlavorMatrix() {
         })}
       </div>
 
-      <div style={{ marginTop: '14px', fontSize: '11px', color: '#aaa', fontStyle: 'italic' }}>
+      <div style={{ marginTop: '14px', fontSize: '12px', color: '#6b716d' }}>
         Data from the rice factory's best-selling charts.
       </div>
     </div>
