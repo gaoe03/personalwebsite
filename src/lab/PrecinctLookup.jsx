@@ -1,5 +1,6 @@
-// The app's two-step lookup drawn on real precincts, for one point. Exactly 29 of the app's 54,718 rectangles touch
-// this crop of San Francisco (checked against the shipped database, 2026-12-22), so the three left are the app's own.
+// The app's two-step lookup drawn on real precincts, for one point. Of the app's 54,718 rectangles, 29
+// are in the whole 1000 by 600 map picture and 15 touch the part drawn here (checked against the shipped database,
+// 2026-12-22), so the three left are the app's own.
 import { labPrecinctShapes } from './precinctShapes.js';
 
 const POINT = [556, 274]; // Inside three rectangles and well inside one real shape.

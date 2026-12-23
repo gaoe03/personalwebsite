@@ -83,12 +83,12 @@ export const projectDetails = {
       ['Timeline', 'July 2026'],
       ['Role', 'Research automation, data design, frontend, maintenance pipeline'],
       ['Team', 'Solo'],
-      ['Tools', 'Research agents, JavaScript, Algolia, Playwright, Anthropic API, GitHub Actions'],
+      ['Tools', 'Research agents, JavaScript, Algolia, Playwright, GitHub Actions'],
     ],
     highlights: [
       { title: 'Recovering the old menu', text: 'Research agents swept press coverage, Wayback Machine snapshots, and recipe pages to recover over 100 smoothies, most of them long off the menu, each backed by its source links.' },
       { title: 'Drawing the ingredients', text: 'Every ingredient gets a flat-color SVG icon with an ink outline, plus a constant wobble inspired by skribbl.io that makes the whole page look hand drawn.' },
-      { title: 'Keeping it current', text: 'A pipeline checks the live menu twice a month and opens a pull request with images and ingredients already filled in. I review the pull request and decide whether to merge it.' },
+      { title: 'Keeping it current', text: 'A pipeline checks the live menu twice a month and opens a pull request with the images and ingredients it found. I review the pull request and decide whether to merge it.' },
     ],
     sections: [
       {
@@ -134,20 +134,20 @@ export const projectDetails = {
         heading: 'Automating menu updates',
         body: [
           'The deep research only had to happen once, to recover the past. From here on, any smoothie Erewhon releases will show up on their own site when it launches, so keeping the archive current is a much smaller problem than building it was. The scheduled refresh reads the live menu feed instead of repeating the historical search. I built a pipeline that checks the live menu on a schedule, and it ended up being my favorite part of the project.',
-          'The menu page itself is an empty shell that loads its products from an Algolia search index, so the pipeline reads the same public feed the browser uses. Each drink it finds gets sorted into skip, still live, relaunch, rename, or new. Erewhon sometimes reuses a product listing for a different edition, so the archive trusts its own slugs over their product IDs. Drinks that fall off the menu are marked discontinued, and nothing gets deleted from the archive.',
+          'The menu page itself is an empty shell that loads its products from an Algolia search index, so the pipeline reads the same public feed the browser uses. Each drink it finds gets sorted into skip, still live, relaunch, rename, or new. Erewhon sometimes reuses a product listing for a different edition, so the archive trusts its own slugs over their product IDs. Drinks that fall off the menu leave the current menu tab, and nothing gets deleted from the archive.',
         ],
       },
       {
         heading: 'Guardrails',
         body: [
-          'A bad automated run could wreck the archive, so the pipeline refuses to ship anything suspicious. It stops if too few smoothies come back, if any of them arrive missing an ID or a name, if too many look new at once, or if one pass would discontinue more than half the drinks it still counts as live. Those patterns usually mean the fetch broke or the site changed, so the pipeline waits for me to look at it.',
-          'The expensive steps run last. A headless browser only opens the handful of genuinely new product pages, and a model only sees ingredient text the regex matcher could not handle.',
+          'A bad automated run could wreck the archive, so the pipeline refuses to ship anything suspicious. It stops if too few smoothies come back, if any of them arrive missing an ID or a name, if too many look new at once, or if one pass would drop more than about 35 percent of the last menu. Those patterns usually mean the fetch broke or the site changed, so the pipeline waits for me to look at it.',
+          'A headless browser opens the product page of every drink on the menu, about 22 of them, to see if the recipe changed. Ingredient wording the matcher does not recognize goes on a list in the pull request for me to sort. A model only gets called when a new drink has a similar name or recipe to one already in the archive, and it rates how likely they are to be the same drink.',
         ],
       },
       {
         heading: 'Every update is a pull request',
         body: [
-          'GitHub Actions runs the refresh on the 1st and 15th. If nothing changed, it stays quiet. If something did, it opens a pull request with the images, ingredients, and status changes filled in, and I decide whether it merges.',
+          'GitHub Actions runs the refresh on the 1st and 15th. Every run that passes its checks opens a pull request, or updates the one already open, even if only the check date changed. It adds the photo and ingredients it could find for each new drink and lists any price and recipe changes, and I decide whether it merges.',
           'The first automated refresh added Tree-Ripe Mango Protein Trifle with 11 ingredients. Ten matched the existing icon set. Granola was the only new one, added with a placeholder icon for me to replace.',
         ],
         image: {
