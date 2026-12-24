@@ -1,4 +1,4 @@
-// The project demos that fill the whole card. ProjectMockup in portfolioVisuals.jsx renders them, and Lab.jsx puts two of them in the project notes.
+// The project demos that fill the whole card. ProjectMockup in portfolioVisuals.jsx renders them.
 import { useEffect, useRef, useState } from 'react';
 import './projectDemos.css';
 
@@ -94,83 +94,6 @@ const ImageTaggerDemo = () => {
         <div role="group" aria-label={open ? `Tags on ${open.name}` : 'Tags'}>
           {Object.keys(TAGS).map((item) => (
             <button key={item} type="button" aria-pressed={marked.includes(item)} style={{ '--tag': TAGS[item].color }} onClick={() => { setTag(item); setOpen(null); }}>{item}</button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// The clip search in the Image Tagger notes: four saved searches and the six travel clips each one found, in ranked order.
-const SEARCHES = [
-  {
-    id: 'boat',
-    words: 'a boat on the water',
-    clips: [
-      'The green nose of a paddle board on a lake below a forest',
-      'A lake with a small paddler far out and clouds over the trees',
-      'The nose of a paddle board pointing across a lake',
-      'A man standing on a wooden boat, scooping leaves out of the water',
-      'A small wooden boat tied up under a willow',
-      'A yellow and red tour boat on a canal',
-    ],
-  },
-  {
-    id: 'cat',
-    words: 'a cat in the grass',
-    clips: [
-      'An orange cat sitting in the grass between bushes',
-      'The back of a spotted cat lying on dry grass',
-      'A gray cat walking away over fallen leaves',
-      'An orange cat stepping behind a rock',
-      'A lawn with a tree and bamboo, no cat',
-      'A fish tank with a clay pot, no cat',
-    ],
-  },
-  {
-    id: 'waterfall',
-    words: 'a waterfall',
-    clips: [
-      'Water spraying down onto rocks, seen from above',
-      'A thin waterfall inside a glass greenhouse',
-      'Water running off a stacked stone fountain',
-      'Mist over a pond with plants around it',
-      'A dark pool between mossy rocks',
-      'A tank with rocks and plants, half above the water',
-    ],
-  },
-  {
-    id: 'ginkgo',
-    words: 'yellow ginkgo leaves',
-    clips: [
-      'Tall ginkgo trees turning yellow',
-      'Yellow ginkgo leaves in front of a temple',
-      'One yellow ginkgo among green trees',
-      'Orange and green trees next to an apartment building',
-      'Brown and green leaves seen from below',
-      'Ginkgo trees along an old stone wall',
-    ],
-  },
-];
-const ClipSearchDemo = () => {
-  const [search, setSearch] = useState(SEARCHES[3]);
-  const [index, setIndex] = useState(0);
-  // Lazy, because small screens hide this demo and should not download its pictures.
-  const picture = (at) => <img src={`/projects/image-tagger/clips/${search.id}-${at + 1}.jpg`} alt="" loading="lazy" />;
-
-  return (
-    <div className="tg">
-      <div className="tg-pictures is-6">
-        <button type="button" onClick={() => setIndex(0)} aria-label={search.clips[index]}>{picture(index)}</button>
-        {search.clips.map((name, at) => at !== index && (
-          <button key={name} type="button" onClick={() => setIndex(at)} aria-label={`Show ${name}`}>{picture(at)}</button>
-        ))}
-      </div>
-      <div className="tg-sheet">
-        <strong className="is-long" aria-live="polite">{search.words}</strong>
-        <div role="group" aria-label="Searches">
-          {SEARCHES.map((item) => (
-            <button key={item.id} type="button" aria-pressed={item === search} onClick={() => { setSearch(item); setIndex(0); }}>{item.words}</button>
           ))}
         </div>
       </div>
@@ -316,10 +239,4 @@ export const projectDemos = {
   tweetfetch: TweetFetchDemo,
   synth: SynthDemo,
   'stockx-guess': StockXGuessDemo,
-};
-
-// The demo at the top of a project's notes.
-export const noteDemos = {
-  'pocket-room': PocketRoomDemo,
-  'image-tagger': ClipSearchDemo,
 };

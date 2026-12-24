@@ -191,9 +191,9 @@ export const projectDetails = {
       ['Tools', 'Python, Discord.py, AsyncIO'],
     ],
     highlights: [
-      { title: 'Parsing the export', text: 'A Twitter data export is one giant JSON file. TweetFetch turns it into a Discord bot I can search by username, date, or media type.' },
+      { title: 'Parsing the archive', text: 'My liked tweets are saved in one JSON file. TweetFetch turns it into a Discord bot I can search by username, date, or media type.' },
       { title: 'More ways to browse', text: 'A slideshow, collection stats, and a guessing game with timed hints, added after the bot had been running for a while and I wanted more ways to look through the collection.' },
-      { title: 'Keeping commands responsive', text: 'Async Python keeps large archives from blocking other commands, so the bot stays quick in a normal channel.' },
+      { title: 'Keeping commands responsive', text: 'Async Python lets the bot answer other commands while it sends a long list of results, and the archive stays in memory after the first load.' },
     ],
   },
   synth: {
@@ -228,7 +228,7 @@ export const projectDetails = {
     highlights: [
       { title: 'A 24-hour build', text: 'Built in 24 hours at the Blockchain@Columbia hackathon with a team from Blockchain at UCI.' },
       { title: 'Wallet-based scoring', text: 'We designed a score out of 100. A wallet gets up to 50 points for its transactions and age, 40 for the ETH it holds, and 10 for its CyberConnect followers.' },
-      { title: 'Making the score legible', text: 'You connect a wallet, and the page reads its CyberConnect followers and shows a score.' },
+      { title: 'Making the score legible', text: 'You connect a wallet, and the page reads its CyberConnect follower count and shows that number plus 10 as the score.' },
     ],
   },
 };

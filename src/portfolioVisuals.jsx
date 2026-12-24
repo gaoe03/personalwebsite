@@ -110,7 +110,7 @@ const projects = [
     id: 'stockx-guess', title: 'StockX Guess', desc: 'Browser game where you guess sneaker market prices', tech: ['JavaScript', 'HTML', 'CSS'], link: 'https://github.com/pyangmain/Sneaker-Price-Guessing-Game', type: 'Aug 2022',
     category: 'Web Game' },
   {
-    id: 'cybercredit', title: 'CyberCredit', desc: 'On-chain credit scoring for DeFi lending protocols', tech: ['JavaScript', 'TypeScript', 'CyberConnect API'], link: 'https://github.com/gaoe03/cybercredit', type: 'Mar 2022',
+    id: 'cybercredit', title: 'CyberCredit', desc: 'On-chain credit scoring for DeFi lending protocols', tech: ['JavaScript', 'TypeScript', 'CyberConnect API'], link: 'https://github.com/gaoe03/cybercredit', type: 'Apr 2022',
     category: 'Hackathon' }
 ];
 
@@ -372,32 +372,32 @@ const skills = {
 const CYBER_WALLETS = [
   {
     address: '0x7a2...f4e9',
-    score: 704,
+    score: 70,
     activity: [40, 60, 45, 80, 55],
     signals: [
-      { label: '30d transfers', value: '42', width: 82 },
-      { label: 'Protocols', value: '9', width: 64 },
-      { label: 'Tokens held', value: '24', width: 91 },
+      { label: 'Transactions', value: '42/50', width: 84 },
+      { label: 'ETH held', value: '18/40', width: 45 },
+      { label: 'Followers', value: '10/10', width: 100 },
     ],
   },
   {
     address: '0x91c...a802',
-    score: 318,
+    score: 32,
     activity: [18, 29, 12, 34, 21],
     signals: [
-      { label: '30d transfers', value: '4', width: 16 },
-      { label: 'Protocols', value: '2', width: 18 },
-      { label: 'Tokens held', value: '3', width: 12 },
+      { label: 'Transactions', value: '20/50', width: 40 },
+      { label: 'ETH held', value: '12/40', width: 30 },
+      { label: 'Followers', value: '0/10', width: 0 },
     ],
   },
   {
     address: '0x4bd...19c6',
-    score: 846,
+    score: 85,
     activity: [52, 84, 70, 92, 73],
     signals: [
-      { label: '30d transfers', value: '63', width: 94 },
-      { label: 'Protocols', value: '12', width: 78 },
-      { label: 'Tokens held', value: '31', width: 88 },
+      { label: 'Transactions', value: '48/50', width: 96 },
+      { label: 'ETH held', value: '27/40', width: 68 },
+      { label: 'Followers', value: '10/10', width: 100 },
     ],
   },
 ];
