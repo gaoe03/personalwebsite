@@ -92,7 +92,7 @@ const projects = [
     id: 'pocket-room', title: 'Pocket Room', desc: 'A Mac app that grades and exports clips from my DJI Osmo Pocket', tech: ['Electron', 'JavaScript', 'WebGL', 'FFmpeg', 'Swift'], repo: 'https://github.com/gaoe03/pocket-room', type: 'Sep 2026',
     category: 'Mac App' },
   {
-    id: 'image-tagger', title: 'Image Tagger', desc: 'Searches a 10,000-image art reference archive I saved from Twitter. I built one for my travel clips too.', tech: ['Python', 'Swift', 'OpenAI API'], type: 'Nov 2025',
+    id: 'image-tagger', title: 'Image Tagger', desc: 'Searches a 20,000-image art reference archive I saved from Twitter. I built one for my travel clips too.', tech: ['Python', 'Swift', 'OpenAI models'], type: 'Nov 2025',
     category: 'Personal Tool' },
   {
     id: 'precinct', title: 'Precinctly', desc: 'Reads the political lean and demographics of the precinct you\'re standing in', tech: ['SwiftUI', 'MapKit', 'SQLite', 'HTML', 'CSS', 'JavaScript'], link: 'https://precinct.gaoethan.com/', appStoreUrl: 'https://apps.apple.com/us/app/precinctly/id6792189622', repo: 'https://github.com/gaoe03/precinctly', live: true, type: 'Jun 2026',

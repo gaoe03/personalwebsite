@@ -175,13 +175,13 @@ export const projectDetails = {
     meta: [
       ['Role', 'Taxonomy design, model integration, Python'],
       ['Team', 'Solo'],
-      ['Tools', 'Python, Swift, OpenAI API'],
+      ['Tools', 'Python, Swift, OpenAI models'],
     ],
     highlights: [
-      { title: 'Saving the archive', text: 'Twitter made likes private and put the API behind a paywall, so I downloaded my liked posts before losing access. That left me 10,000 saved art references with no usernames or context to search by.' },
+      { title: 'Saving the archive', text: 'Twitter made likes private and put the API behind a paywall, so I downloaded my liked posts before losing access. That left me 10,000 saved art references and no way to search them by what was in the picture.' },
       { title: 'One entry per character', text: 'Every tag comes from a fixed list, and each character in a picture gets its own entry. A search for "black cat" finds one character that is both instead of a black dog next to a white cat.' },
       { title: 'Coming back to old likes', text: 'A Mac app browses the archive by artist, month and tag, and its Sync button pulls in new likes and tags them.' },
-      { title: 'Finding travel clips', text: 'I film 10-second clips of everything when I travel, so I built the same kind of search for those. I type what I remember, and the exact clip was in the top 5 for 69% of 635 clips with a written description. It runs on my Mac.' },
+      { title: 'Finding travel clips', text: 'I film 10-second clips of everything when I travel, so I built a search for those too. I type what I remember, and the exact clip was in the top 5 for 69% of 635 clips with a written description. It runs on my Mac.' },
     ],
   },
   tweetfetch: {

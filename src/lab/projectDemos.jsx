@@ -265,7 +265,7 @@ const SynthDemo = () => {
   );
 };
 
-// StockX Guess, 2022, in the game's own font (Quicksand) and green. Three rounds, and within $20 counts.
+// StockX Guess, 2022, in the game's own font (Quicksand) and green. Three rounds, and a guess earns 100 points minus the dollars off.
 const SNEAKERS = [
   { name: 'Jordan 1 Retro', price: 180, tile: '#ffe5e5', shoe: '#e8b4b8' },
   { name: 'Yeezy 350 V2', price: 230, tile: '#e5f0ff', shoe: '#a8d8ea' },
@@ -274,38 +274,38 @@ const SNEAKERS = [
 const StockXGuessDemo = () => {
   const [round, setRound] = useState(0);
   const [guess, setGuess] = useState('');
-  const [close, setClose] = useState(null);
+  const [points, setPoints] = useState(null);
   const [score, setScore] = useState(0);
   const over = round === SNEAKERS.length;
   const { name, price, tile, shoe } = SNEAKERS[Math.min(round, SNEAKERS.length - 1)];
   const press = (event) => {
     event.preventDefault();
     if (over) { setRound(0); setScore(0); return; }
-    if (close !== null) { setRound(round + 1); setGuess(''); setClose(null); return; }
+    if (points !== null) { setRound(round + 1); setGuess(''); setPoints(null); return; }
     const value = Number.parseInt(guess, 10);
     if (Number.isNaN(value)) return;
-    const hit = Math.abs(price - value) <= 20;
-    setClose(hit);
-    if (hit) setScore(score + 1);
+    const gained = Math.max(0, 100 - Math.abs(price - value));
+    setPoints(gained);
+    setScore(score + gained);
   };
   let label = 'Guess';
-  if (close !== null) label = 'Next';
+  if (points !== null) label = 'Next';
   if (over) label = 'Play Again';
   return (
     <form className="sx22" onSubmit={press}>
-      <p className="sx22-ask">{over ? 'Your final score' : 'Guess the market price! (\u00b1$20)'}</p>
+      <p className="sx22-ask">{over ? 'Your final score' : 'Guess the market price!'}</p>
       <div className="sx22-mid">
-        {over && <p className="sx22-end">{score}/{SNEAKERS.length}</p>}
+        {over && <p className="sx22-end">{score}</p>}
         {!over && <div className="sx22-tile" style={{ background: tile }}><i style={{ background: shoe }} /><p>{name}</p></div>}
       </div>
       <div className={over ? 'sx22-row is-over' : 'sx22-row'}>
-        {!over && close === null && (
+        {!over && points === null && (
           <label><b>$</b><input type="number" min="0" max="10000" inputMode="numeric" placeholder="???" value={guess} onChange={(event) => setGuess(event.target.value)} aria-label={`Your price for the ${name}`} /></label>
         )}
-        {!over && close !== null && <span role="status">{close ? 'Nice!' : 'Not quite!'} Actual: ${price}</span>}
-        <button type="submit" disabled={!over && close === null && !guess}>{label}</button>
+        {!over && points !== null && <span role="status">Actual: ${price}. Points gained: {points}</span>}
+        <button type="submit" disabled={!over && points === null && !guess}>{label}</button>
       </div>
-      <p className="sx22-score" aria-live="polite">{over ? '\u00a0' : `Score: ${score}/${SNEAKERS.length}`}</p>
+      <p className="sx22-score" aria-live="polite">{over ? '\u00a0' : `Score: ${score}`}</p>
     </form>
   );
 };
